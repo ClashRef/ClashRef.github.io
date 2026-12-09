@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Clash Ref">
 <title>Clash Reference</title>
-<link rel="stylesheet" href="style.css?v=20261125-wiki">
+<link rel="stylesheet" href="style.css?v=20261209-discounts">
 </head>
 <body>
 <div class="top">
@@ -20,15 +20,18 @@
 </header>
 <!-- Event schedule: app.js shows each banner only between its start and end (inclusive).
      Dates as YYYY-MM-DD use the visitor's local day; add a time (2026-11-15T08:00:00Z) for an exact cut-off.
-     costMultiplier/timeMultiplier (e.g. 0.5 = 50% off) drive the discount estimate on the "To max" tab; omit them for events that don't discount.
+     costMultiplier/timeMultiplier (e.g. 0.5 = 50% off) are the share paid; "categories" lists the category ids
+     (data/categories.json) the discount covers. Visitors switch an event's discount on from the banner or settings.
+     Omit all three for events that don't discount.
      Edit only this list for events. See CHECK_FOR_CHANGES.md section 5. Check with: node scripts/test-events.cjs -->
 <script type="application/json" id="events">
 [
   {"name": "Hammer Jam", "start": "2026-11-01", "end": "2026-11-15", "costMultiplier": 0.5, "timeMultiplier": 0.5,
-   "banner": "Hammer Jam (Nov 1–15): costs & times shown are normal, not the 50% discount."}
+   "categories": ["elixir", "dark", "super", "espells", "dspells", "siege", "heroes", "pets", "squads", "defenses", "traps", "army", "resource", "walls", "townhall"],
+   "banner": "Hammer Jam (Nov 1–15): 50% off upgrade costs & times in the Home Village."}
 ]
 </script>
-<div class="hj" id="hj" hidden><span class="hjt" id="hjt"></span><button class="hjc" id="hjc" type="button" aria-label="Show full note" aria-expanded="false" hidden>&#9662;</button></div>
+<div class="hj" id="hj" hidden><span class="hjt" id="hjt"></span><span class="hja" id="hja"></span><button class="hjc" id="hjc" type="button" aria-label="Show full note" aria-expanded="false" hidden>&#9662;</button></div>
 <div id="gsearch" class="gsearch" role="search" hidden>
   <input id="gq" type="search" placeholder="Search everything (try aq, rc, xbow)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-label="Search troops, spells, heroes and buildings" aria-autocomplete="list" aria-controls="gresults" aria-expanded="false">
   <ul id="gresults" class="gresults" role="listbox" aria-label="Search results" hidden></ul>
@@ -37,6 +40,11 @@
   <label>My Town Hall
     <select id="thSel"></select>
   </label>
+  <label>Gold Pass boost
+    <select id="gpSel"><option value="0">None</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select>
+  </label>
+  <p class="settings-hint">Lowers upgrade costs and times everywhere except equipment. Resets each month with the pass.</p>
+  <div id="eventToggles" class="event-toggles"></div>
   <label class="chk"><input type="checkbox" id="onlyTH"> Limit “To max” totals to my hall</label>
   <label>Usage analytics <select id="analyticsChoice"><option value="" disabled>Not chosen</option><option value="allow">Allow</option><option value="deny">No thanks</option></select></label>
   <details class="analytics-details"><summary>About usage analytics</summary><p>Optional Google Analytics measures visits, return visits and pages viewed using first-party cookies. Google receives usage and browser/device information. Advertising personalization is disabled. Choosing No thanks stops collection and removes this site's Google Analytics cookies.</p><p>Your Town Hall choice is saved separately and works without analytics. Analytics reports estimate browsers/devices, not uniquely identified people. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this information</a></p></details>
@@ -62,7 +70,7 @@
   <p>Help improve Clash Ref? Optional Google Analytics uses cookies to measure visits and return visits. You can change this any time in the top-right menu.</p>
   <div><button id="allowAnalytics" type="button">Allow analytics</button><button id="denyAnalytics" type="button">No thanks</button></div>
 </aside>
-<script src="analytics.js?v=20261125-wiki"></script>
-<script src="app.js?v=20261125-wiki"></script>
+<script src="analytics.js?v=20261209-discounts"></script>
+<script src="app.js?v=20261209-discounts"></script>
 </body>
 </html>

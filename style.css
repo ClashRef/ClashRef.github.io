@@ -155,3 +155,12 @@ footer.src a{color:var(--acc2)}
 .gs-t b{display:block;font-size:15px;line-height:1.25}
 .gs-t small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
 .gs-msg{padding:10px;color:var(--mut);font-size:13px}
+.disc{color:var(--ok)}
+tbody tr.over td .disc{color:#5f8f5f}
+.settings-hint{margin:-6px 0 0;font-size:12px;color:var(--mut)}
+.event-toggles:empty{display:none}
+.event-toggles{display:flex;flex-direction:column;gap:10px}
+.hja{flex:none;display:flex;gap:4px;align-self:center}
+.hja:empty{display:none}
+.hja-btn{background:none;border:1px solid #ffd27a;color:#ffd27a;border-radius:999px;font-size:11px;font-weight:700;line-height:1.4;padding:1px 9px;cursor:pointer;white-space:nowrap}
+.hja-btn.on{background:#ffd27a;color:#3a2a0e}

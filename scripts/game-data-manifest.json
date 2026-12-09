@@ -1,0 +1,3147 @@
+{
+ "note": "Written by scripts/import-game-data.py --apply. Cells listed under managed come from the game data; check-wiki.py reports wiki disagreements on them as information only.",
+ "imported": "2026-12-09",
+ "fingerprint": "0f8af5ebc59dc7b88f884643c1fb8b57928113d6",
+ "sources": {
+  "clashofclans.js": {
+   "repo": "clashperk/clashofclans.js",
+   "ref": "5bbbe062df00c5e172cecf732c6e2358da51f025",
+   "files": [
+    "src/util/units.json"
+   ]
+  },
+  "ClashKingAssets": {
+   "repo": "ClashKingInc/ClashKingAssets",
+   "ref": "9446c022333c591c4cab4422d745f4e90b1d3b00",
+   "files": [
+    "assets/static_data/buildings.json",
+    "assets/static_data/traps.json"
+   ]
+  }
+ },
+ "managed": {
+  "army": {
+   "Army Camp": {
+    "cost": [
+     "2-14"
+    ],
+    "hp": [
+     "1-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   },
+   "Barracks": {
+    "cost": [
+     "2-19"
+    ],
+    "hp": [
+     "1-19"
+    ],
+    "time": [
+     "2-19"
+    ]
+   },
+   "Blacksmith": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Clan Castle": {
+    "cost": [
+     "2-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Dark Barracks": {
+    "cost": [
+     "2-13"
+    ],
+    "hp": [
+     "1-13"
+    ],
+    "time": [
+     "2-13"
+    ]
+   },
+   "Dark Spell Factory": {
+    "cost": [
+     "2-8"
+    ],
+    "hp": [
+     "1-8"
+    ],
+    "time": [
+     "2-8"
+    ]
+   },
+   "Hero Hall": {
+    "cost": [
+     "2-13"
+    ],
+    "hp": [
+     "1-13"
+    ],
+    "time": [
+     "2-13"
+    ]
+   },
+   "Laboratory": {
+    "cost": [
+     "2-17"
+    ],
+    "hp": [
+     "1-17"
+    ],
+    "time": [
+     "2-17"
+    ]
+   },
+   "Pet House": {
+    "cost": [
+     "2-12"
+    ],
+    "hp": [
+     "1-12"
+    ],
+    "time": [
+     "2-12"
+    ]
+   },
+   "Spell Factory": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Squad Barracks": {
+    "cost": [
+     "2-12"
+    ],
+    "hp": [
+     "1-12"
+    ],
+    "time": [
+     "2-12"
+    ]
+   },
+   "Workshop": {
+    "cost": [
+     "2-9"
+    ],
+    "hp": [
+     "1-9"
+    ],
+    "time": [
+     "2-9"
+    ]
+   }
+  },
+  "bbbuildings": {
+   "Builder Barracks": {
+    "cost": [
+     "2-12"
+    ],
+    "hp": [
+     "1-12"
+    ],
+    "time": [
+     "2-12"
+    ]
+   },
+   "Builder Hall": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Clock Tower": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Elixir Collector/Builder Base": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Elixir Storage/Builder Base": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Gem Mine": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Gold Mine/Builder Base": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Gold Storage/Builder Base": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Healing Hut": {
+    "cost": [
+     "2-6"
+    ],
+    "hp": [
+     "1-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   },
+   "Star Laboratory": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   }
+  },
+  "bbdefenses": {
+   "Air Bombs": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Archer Tower/Builder Base": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Cannon/Builder Base": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Crusher": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Double Cannon": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Firecrackers": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Giant Cannon": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Guard Post": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Hidden Tesla/Builder Base": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Lava Launcher": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Mega Tesla": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Multi Mortar": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "O.T.T.O's Outpost": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Roaster": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "X-Bow/Builder Base": {
+    "cost": [
+     "2-5"
+    ],
+    "hp": [
+     "1-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   }
+  },
+  "bbheroes": {
+   "Battle Copter": {
+    "cost": [
+     "16-35"
+    ],
+    "dps": [
+     "15-35"
+    ],
+    "hp": [
+     "15-35"
+    ],
+    "time": [
+     "16-35"
+    ]
+   },
+   "Battle Machine": {
+    "cost": [
+     "2-35"
+    ],
+    "dps": [
+     "1-35"
+    ],
+    "hp": [
+     "1-35"
+    ],
+    "time": [
+     "2-35"
+    ]
+   }
+  },
+  "bbtraps": {
+   "Mega Mine": {
+    "cost": [
+     "2-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Mine": {
+    "cost": [
+     "2-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Push Trap": {
+    "cost": [
+     "2-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Spring Trap/Builder Base": {
+    "cost": [
+     "2-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   }
+  },
+  "bbtroops": {
+   "Baby Dragon/Builder Base": {
+    "cost": [
+     "6-20"
+    ],
+    "dps": [
+     "5-20"
+    ],
+    "hp": [
+     "5-20"
+    ],
+    "req": [
+     "6-20"
+    ],
+    "time": [
+     "6-20"
+    ]
+   },
+   "Beta Minion": {
+    "cost": [
+     "4-20"
+    ],
+    "dps": [
+     "3-20"
+    ],
+    "hp": [
+     "3-20"
+    ],
+    "req": [
+     "4-20"
+    ],
+    "time": [
+     "4-20"
+    ]
+   },
+   "Bomber": {
+    "cost": [
+     "6-20"
+    ],
+    "dps": [
+     "5-20"
+    ],
+    "hp": [
+     "5-20"
+    ],
+    "req": [
+     "6-20"
+    ],
+    "time": [
+     "6-20"
+    ]
+   },
+   "Boxer Giant": {
+    "cost": [
+     "4-20"
+    ],
+    "dps": [
+     "3-20"
+    ],
+    "hp": [
+     "3-20"
+    ],
+    "req": [
+     "4-20"
+    ],
+    "time": [
+     "4-20"
+    ]
+   },
+   "Cannon Cart": {
+    "cost": [
+     "8-20"
+    ],
+    "dps": [
+     "7-20"
+    ],
+    "hp": [
+     "7-20"
+    ],
+    "req": [
+     "8-20"
+    ],
+    "time": [
+     "8-20"
+    ]
+   },
+   "Drop Ship": {
+    "cost": [
+     "12-20"
+    ],
+    "hp": [
+     "11-20"
+    ],
+    "req": [
+     "12-20"
+    ],
+    "time": [
+     "12-20"
+    ]
+   },
+   "Electrofire Wizard": {
+    "cost": [
+     "18-20"
+    ],
+    "hp": [
+     "17-20"
+    ],
+    "req": [
+     "18-20"
+    ],
+    "time": [
+     "18-20"
+    ]
+   },
+   "Hog Glider": {
+    "cost": [
+     "16-20"
+    ],
+    "hp": [
+     "15-20"
+    ],
+    "req": [
+     "16-20"
+    ],
+    "time": [
+     "16-20"
+    ]
+   },
+   "Night Witch": {
+    "cost": [
+     "10-20"
+    ],
+    "dps": [
+     "9-20"
+    ],
+    "hp": [
+     "9-20"
+    ],
+    "req": [
+     "10-20"
+    ],
+    "time": [
+     "10-20"
+    ]
+   },
+   "Power P.E.K.K.A": {
+    "cost": [
+     "14-20"
+    ],
+    "dps": [
+     "13-20"
+    ],
+    "hp": [
+     "13-20"
+    ],
+    "req": [
+     "14-20"
+    ],
+    "time": [
+     "14-20"
+    ]
+   },
+   "Raged Barbarian": {
+    "cost": [
+     "2-20"
+    ],
+    "dps": [
+     "1-20"
+    ],
+    "hp": [
+     "1-20"
+    ],
+    "req": [
+     "2-20"
+    ],
+    "time": [
+     "2-20"
+    ]
+   },
+   "Sneaky Archer": {
+    "cost": [
+     "2-20"
+    ],
+    "dps": [
+     "1-20"
+    ],
+    "hp": [
+     "1-20"
+    ],
+    "req": [
+     "2-20"
+    ],
+    "time": [
+     "2-20"
+    ]
+   }
+  },
+  "bbwalls": {
+   "Walls/Builder Base": {
+    "cost": [
+     "2-10"
+    ],
+    "hp": [
+     "1-10"
+    ]
+   }
+  },
+  "dark": {
+   "Apprentice Warden": {
+    "cost": [
+     "2-4"
+    ],
+    "dps": [
+     "1-4"
+    ],
+    "hp": [
+     "1-4"
+    ],
+    "req": [
+     "2-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Bowler": {
+    "cost": [
+     "2-11"
+    ],
+    "dps": [
+     "1-11"
+    ],
+    "hp": [
+     "1-11"
+    ],
+    "req": [
+     "2-11"
+    ],
+    "time": [
+     "2-11"
+    ]
+   },
+   "Druid": {
+    "cost": [
+     "2-7"
+    ],
+    "hp": [
+     "1-7"
+    ],
+    "req": [
+     "2-7"
+    ],
+    "time": [
+     "2-7"
+    ]
+   },
+   "Furnace": {
+    "cost": [
+     "2-4"
+    ],
+    "hp": [
+     "1-4"
+    ],
+    "req": [
+     "2-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Golem": {
+    "cost": [
+     "2-16"
+    ],
+    "dps": [
+     "1-16"
+    ],
+    "hp": [
+     "1-16"
+    ],
+    "req": [
+     "2-16"
+    ],
+    "time": [
+     "2-16"
+    ]
+   },
+   "Headhunter": {
+    "cost": [
+     "2-5"
+    ],
+    "dps": [
+     "1-5"
+    ],
+    "hp": [
+     "1-5"
+    ],
+    "req": [
+     "2-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   },
+   "Hog Rider": {
+    "cost": [
+     "2-16"
+    ],
+    "dps": [
+     "1-16"
+    ],
+    "hp": [
+     "1-16"
+    ],
+    "req": [
+     "2-16"
+    ],
+    "time": [
+     "2-16"
+    ]
+   },
+   "Ice Golem": {
+    "cost": [
+     "2-9"
+    ],
+    "dps": [
+     "1-9"
+    ],
+    "hp": [
+     "1-9"
+    ],
+    "req": [
+     "2-9"
+    ],
+    "time": [
+     "2-9"
+    ]
+   },
+   "Lava Hound": {
+    "cost": [
+     "2-9"
+    ],
+    "dps": [
+     "1-9"
+    ],
+    "hp": [
+     "1-9"
+    ],
+    "req": [
+     "2-9"
+    ],
+    "time": [
+     "2-9"
+    ]
+   },
+   "Minion": {
+    "cost": [
+     "2-15"
+    ],
+    "dps": [
+     "1-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Ruin Witch": {
+    "cost": [
+     "2-5"
+    ],
+    "dps": [
+     "1-5"
+    ],
+    "hp": [
+     "1-5"
+    ],
+    "req": [
+     "2-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   },
+   "Valkyrie": {
+    "cost": [
+     "2-13"
+    ],
+    "dps": [
+     "1-13"
+    ],
+    "hp": [
+     "1-13"
+    ],
+    "req": [
+     "2-13"
+    ],
+    "time": [
+     "2-13"
+    ]
+   },
+   "Witch": {
+    "cost": [
+     "2-9"
+    ],
+    "dps": [
+     "1-9"
+    ],
+    "hp": [
+     "1-9"
+    ],
+    "req": [
+     "2-9"
+    ],
+    "time": [
+     "2-9"
+    ]
+   }
+  },
+  "defenses": {
+   "Air Defense": {
+    "cost": [
+     "2-17"
+    ],
+    "hp": [
+     "1-17"
+    ],
+    "time": [
+     "2-17"
+    ]
+   },
+   "Air Sweeper": {
+    "cost": [
+     "2-7"
+    ],
+    "hp": [
+     "1-7"
+    ],
+    "time": [
+     "2-7"
+    ]
+   },
+   "Archer Tower": {
+    "cost": [
+     "2-21"
+    ],
+    "hp": [
+     "1-21"
+    ],
+    "time": [
+     "2-21"
+    ]
+   },
+   "Bomb Tower": {
+    "cost": [
+     "2-13"
+    ],
+    "hp": [
+     "1-13"
+    ],
+    "time": [
+     "2-13"
+    ]
+   },
+   "Builder's Hut": {
+    "cost": [
+     "2-9"
+    ],
+    "hp": [
+     "1-9"
+    ],
+    "time": [
+     "2-9"
+    ]
+   },
+   "Cannon": {
+    "cost": [
+     "2-21"
+    ],
+    "hp": [
+     "1-21"
+    ],
+    "time": [
+     "2-21"
+    ]
+   },
+   "Eagle Artillery": {
+    "cost": [
+     "2-7"
+    ],
+    "hp": [
+     "1-7"
+    ],
+    "time": [
+     "2-7"
+    ]
+   },
+   "Firecracker Tower": {
+    "cost": [
+     "2"
+    ],
+    "hp": [
+     "1-2"
+    ],
+    "time": [
+     "2"
+    ]
+   },
+   "Firespitter": {
+    "cost": [
+     "2-3"
+    ],
+    "hp": [
+     "1-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Hidden Tesla": {
+    "cost": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "time": [
+     "2-18"
+    ]
+   },
+   "Inferno Tower": {
+    "cost": [
+     "2-12"
+    ],
+    "hp": [
+     "1-12"
+    ],
+    "time": [
+     "2-12"
+    ]
+   },
+   "Monolith": {
+    "cost": [
+     "2-5"
+    ],
+    "hp": [
+     "1-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   },
+   "Mortar": {
+    "cost": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "time": [
+     "2-18"
+    ]
+   },
+   "Multi-Archer Tower": {
+    "cost": [
+     "2-5"
+    ],
+    "hp": [
+     "1-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   },
+   "Multi-Gear Tower": {
+    "cost": [
+     "2-4"
+    ],
+    "hp": [
+     "1-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Revenge Tower": {
+    "cost": [
+     "2"
+    ],
+    "hp": [
+     "1-2"
+    ],
+    "time": [
+     "2"
+    ]
+   },
+   "Ricochet Cannon": {
+    "cost": [
+     "2-5"
+    ],
+    "hp": [
+     "1-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   },
+   "Scattershot": {
+    "cost": [
+     "2-7"
+    ],
+    "hp": [
+     "1-7"
+    ],
+    "time": [
+     "2-7"
+    ]
+   },
+   "Spell Tower": {
+    "cost": [
+     "2-4"
+    ],
+    "hp": [
+     "1-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Spiky Tower": {
+    "cost": [
+     "2"
+    ],
+    "hp": [
+     "1-2"
+    ],
+    "time": [
+     "2"
+    ]
+   },
+   "Super Wizard Tower": {
+    "cost": [
+     "2"
+    ],
+    "hp": [
+     "1-2"
+    ],
+    "time": [
+     "2"
+    ]
+   },
+   "Wizard Tower": {
+    "cost": [
+     "2-17"
+    ],
+    "hp": [
+     "1-17"
+    ],
+    "time": [
+     "2-17"
+    ]
+   },
+   "X-Bow": {
+    "cost": [
+     "2-14"
+    ],
+    "hp": [
+     "1-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   }
+  },
+  "dspells": {
+   "Angry Spell": {
+    "cost": [
+     "2-4"
+    ],
+    "req": [
+     "2-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Bat Spell": {
+    "cost": [
+     "2-9"
+    ],
+    "req": [
+     "2-9"
+    ],
+    "time": [
+     "2-9"
+    ]
+   },
+   "Earthquake Spell": {
+    "cost": [
+     "2-8"
+    ],
+    "req": [
+     "2-8"
+    ],
+    "time": [
+     "2-8"
+    ]
+   },
+   "Haste Spell": {
+    "cost": [
+     "2-8"
+    ],
+    "req": [
+     "2-8"
+    ],
+    "time": [
+     "2-8"
+    ]
+   },
+   "Ice Block Spell": {
+    "cost": [
+     "2-6"
+    ],
+    "req": [
+     "2-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   },
+   "Overgrowth Spell": {
+    "cost": [
+     "2-5"
+    ],
+    "req": [
+     "2-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   },
+   "Poison Spell": {
+    "cost": [
+     "2-13"
+    ],
+    "req": [
+     "2-13"
+    ],
+    "time": [
+     "2-13"
+    ]
+   },
+   "Skeleton Spell": {
+    "cost": [
+     "2-8"
+    ],
+    "req": [
+     "2-8"
+    ],
+    "time": [
+     "2-8"
+    ]
+   }
+  },
+  "elixir": {
+   "Archer": {
+    "cost": [
+     "2-15"
+    ],
+    "dps": [
+     "1-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Baby Dragon": {
+    "cost": [
+     "2-13"
+    ],
+    "dps": [
+     "1-13"
+    ],
+    "hp": [
+     "1-13"
+    ],
+    "req": [
+     "2-13"
+    ],
+    "time": [
+     "2-13"
+    ]
+   },
+   "Balloon": {
+    "cost": [
+     "2-14"
+    ],
+    "dps": [
+     "1-14"
+    ],
+    "hp": [
+     "1-14"
+    ],
+    "req": [
+     "2-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   },
+   "Barbarian": {
+    "cost": [
+     "2-14"
+    ],
+    "dps": [
+     "1-14"
+    ],
+    "hp": [
+     "1-14"
+    ],
+    "req": [
+     "2-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   },
+   "Dragon": {
+    "cost": [
+     "2-14"
+    ],
+    "dps": [
+     "1-14"
+    ],
+    "hp": [
+     "1-14"
+    ],
+    "req": [
+     "2-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   },
+   "Dragon Rider": {
+    "cost": [
+     "2-7"
+    ],
+    "dps": [
+     "1-7"
+    ],
+    "hp": [
+     "1-7"
+    ],
+    "req": [
+     "2-7"
+    ],
+    "time": [
+     "2-7"
+    ]
+   },
+   "Electro Dragon": {
+    "cost": [
+     "2-10"
+    ],
+    "dps": [
+     "1-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "req": [
+     "2-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Electro Titan": {
+    "cost": [
+     "2-6"
+    ],
+    "dps": [
+     "1-6"
+    ],
+    "hp": [
+     "1-6"
+    ],
+    "req": [
+     "2-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   },
+   "Giant": {
+    "cost": [
+     "2-15"
+    ],
+    "dps": [
+     "1-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Goblin": {
+    "cost": [
+     "2-11"
+    ],
+    "dps": [
+     "1-11"
+    ],
+    "hp": [
+     "1-11"
+    ],
+    "req": [
+     "2-11"
+    ],
+    "time": [
+     "2-11"
+    ]
+   },
+   "Healer": {
+    "cost": [
+     "2-12"
+    ],
+    "hp": [
+     "1-12"
+    ],
+    "req": [
+     "2-12"
+    ],
+    "time": [
+     "2-12"
+    ]
+   },
+   "Meteor Golem": {
+    "cost": [
+     "2-4"
+    ],
+    "hp": [
+     "1-4"
+    ],
+    "req": [
+     "2-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Miner": {
+    "cost": [
+     "2-13"
+    ],
+    "dps": [
+     "1-13"
+    ],
+    "hp": [
+     "1-13"
+    ],
+    "req": [
+     "2-13"
+    ],
+    "time": [
+     "2-13"
+    ]
+   },
+   "P.E.K.K.A": {
+    "cost": [
+     "2-14"
+    ],
+    "dps": [
+     "1-14"
+    ],
+    "hp": [
+     "1-14"
+    ],
+    "req": [
+     "2-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   },
+   "Root Rider": {
+    "cost": [
+     "2-5"
+    ],
+    "dps": [
+     "1-5"
+    ],
+    "hp": [
+     "1-5"
+    ],
+    "req": [
+     "2-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   },
+   "Thrower": {
+    "cost": [
+     "2-5"
+    ],
+    "dps": [
+     "1-5"
+    ],
+    "hp": [
+     "1-5"
+    ],
+    "req": [
+     "2-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   },
+   "Wall Breaker": {
+    "cost": [
+     "2-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Wizard": {
+    "cost": [
+     "2-15"
+    ],
+    "dps": [
+     "1-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Yeti": {
+    "cost": [
+     "2-9"
+    ],
+    "dps": [
+     "1-9"
+    ],
+    "hp": [
+     "1-9"
+    ],
+    "req": [
+     "2-9"
+    ],
+    "time": [
+     "2-9"
+    ]
+   }
+  },
+  "equip": {
+   "Action Figure": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "hp": [
+     "1-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Archer Puppet": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Barbarian Puppet": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Dark Crown": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "hp": [
+     "1-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Dark Orb": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Earthquake Boots": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Electro Boots": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "hp": [
+     "1-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Electro Fangs": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Eternal Tome": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Fire Heart": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Fireball": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Flame Blower": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Frost Flake": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Frozen Arrow": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Giant Arrow": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Giant Gauntlet": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Haste Vial": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Healer Puppet": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Healing Tome": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Henchmen Puppet": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Heroic Torch": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Hog Rider Puppet": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Invisibility Vial": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Lavaloon Puppet": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "hp": [
+     "1-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Life Gem": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Magic Mirror": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Metal Pants": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Meteor Staff": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Monolith Arrow": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "hp": [
+     "1-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Noble Iron": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Portal Pendant": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Rage Gem": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Rage Vial": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Revenge Deck": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Rocket Backpack": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Rocket Spear": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "hp": [
+     "1-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Royal Gem": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Seeking Shield": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Snake Bracelet": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "hp": [
+     "1-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Spiky Ball": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "hp": [
+     "1-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Stick Horse": {
+    "glowy_ore": [
+     "2-27"
+    ],
+    "req": [
+     "2-27"
+    ],
+    "shiny_ore": [
+     "2-27"
+    ],
+    "starry_ore": [
+     "2-27"
+    ]
+   },
+   "Stun Blaster": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   },
+   "Vampstache": {
+    "glowy_ore": [
+     "2-18"
+    ],
+    "req": [
+     "2-18"
+    ],
+    "shiny_ore": [
+     "2-18"
+    ]
+   }
+  },
+  "espells": {
+   "Clone Spell": {
+    "cost": [
+     "2-9"
+    ],
+    "req": [
+     "2-9"
+    ],
+    "time": [
+     "2-9"
+    ]
+   },
+   "Freeze Spell": {
+    "cost": [
+     "2-8"
+    ],
+    "req": [
+     "2-8"
+    ],
+    "time": [
+     "2-8"
+    ]
+   },
+   "Healing Spell": {
+    "cost": [
+     "2-13"
+    ],
+    "req": [
+     "2-13"
+    ],
+    "time": [
+     "2-13"
+    ]
+   },
+   "Heroic Spell": {
+    "cost": [
+     "2-4"
+    ],
+    "req": [
+     "2-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Invisibility Spell": {
+    "cost": [
+     "2-4"
+    ],
+    "req": [
+     "2-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Jump Spell": {
+    "cost": [
+     "2-5"
+    ],
+    "req": [
+     "2-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   },
+   "Lightning Spell": {
+    "cost": [
+     "2-14"
+    ],
+    "req": [
+     "2-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   },
+   "Rage Spell": {
+    "cost": [
+     "2-7"
+    ],
+    "req": [
+     "2-7"
+    ],
+    "time": [
+     "2-7"
+    ]
+   },
+   "Recall Spell": {
+    "cost": [
+     "2-7"
+    ],
+    "req": [
+     "2-7"
+    ],
+    "time": [
+     "2-7"
+    ]
+   },
+   "Revive Spell": {
+    "cost": [
+     "2-5"
+    ],
+    "req": [
+     "2-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   },
+   "Totem Spell": {
+    "cost": [
+     "2-5"
+    ],
+    "req": [
+     "2-5"
+    ],
+    "time": [
+     "2-5"
+    ]
+   }
+  },
+  "heroes": {
+   "Archer Queen": {
+    "cost": [
+     "2-115"
+    ],
+    "dps": [
+     "1-115"
+    ],
+    "hp": [
+     "1-115"
+    ],
+    "req": [
+     "2-115"
+    ],
+    "time": [
+     "2-115"
+    ]
+   },
+   "Barbarian King": {
+    "cost": [
+     "2-115"
+    ],
+    "dps": [
+     "1-115"
+    ],
+    "hp": [
+     "1-115"
+    ],
+    "req": [
+     "2-115"
+    ],
+    "time": [
+     "2-115"
+    ]
+   },
+   "Dragon Duke": {
+    "cost": [
+     "2-30"
+    ],
+    "dps": [
+     "1-30"
+    ],
+    "hp": [
+     "1-30"
+    ],
+    "req": [
+     "2-30"
+    ],
+    "time": [
+     "2-30"
+    ]
+   },
+   "Grand Warden": {
+    "cost": [
+     "2-90"
+    ],
+    "dps": [
+     "1-90"
+    ],
+    "hp": [
+     "1-90"
+    ],
+    "req": [
+     "2-90"
+    ],
+    "time": [
+     "2-90"
+    ]
+   },
+   "Minion Prince": {
+    "cost": [
+     "2-100"
+    ],
+    "dps": [
+     "1-100"
+    ],
+    "hp": [
+     "1-100"
+    ],
+    "req": [
+     "2-100"
+    ],
+    "time": [
+     "2-100"
+    ]
+   },
+   "Royal Champion": {
+    "cost": [
+     "2-60"
+    ],
+    "dps": [
+     "1-60"
+    ],
+    "hp": [
+     "1-60"
+    ],
+    "req": [
+     "2-60"
+    ],
+    "time": [
+     "2-60"
+    ]
+   }
+  },
+  "pets": {
+   "Angry Jelly": {
+    "cost": [
+     "2-15"
+    ],
+    "dps": [
+     "1-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Diggy": {
+    "cost": [
+     "2-15"
+    ],
+    "dps": [
+     "1-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Electro Owl": {
+    "cost": [
+     "2-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Frosty": {
+    "cost": [
+     "2-15"
+    ],
+    "dps": [
+     "1-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Greedy Raven": {
+    "cost": [
+     "2-10"
+    ],
+    "dps": [
+     "1-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "req": [
+     "2-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "L.A.S.S.I": {
+    "cost": [
+     "2-15"
+    ],
+    "dps": [
+     "1-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Mighty Yak": {
+    "cost": [
+     "2-15"
+    ],
+    "dps": [
+     "1-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Phoenix": {
+    "cost": [
+     "2-10"
+    ],
+    "dps": [
+     "1-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "req": [
+     "2-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Poison Lizard": {
+    "cost": [
+     "2-15"
+    ],
+    "dps": [
+     "1-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   },
+   "Sneezy": {
+    "cost": [
+     "2-10"
+    ],
+    "dps": [
+     "1-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "req": [
+     "2-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Spirit Fox": {
+    "cost": [
+     "2-10"
+    ],
+    "dps": [
+     "1-10"
+    ],
+    "hp": [
+     "1-10"
+    ],
+    "req": [
+     "2-10"
+    ],
+    "time": [
+     "2-10"
+    ]
+   },
+   "Unicorn": {
+    "cost": [
+     "2-15"
+    ],
+    "hp": [
+     "1-15"
+    ],
+    "req": [
+     "2-15"
+    ],
+    "time": [
+     "2-15"
+    ]
+   }
+  },
+  "resource": {
+   "Dark Elixir Drill": {
+    "cost": [
+     "2-12"
+    ],
+    "hp": [
+     "1-12"
+    ],
+    "time": [
+     "2-12"
+    ]
+   },
+   "Dark Elixir Storage": {
+    "cost": [
+     "2-14"
+    ],
+    "hp": [
+     "1-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   },
+   "Elixir Collector": {
+    "cost": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "time": [
+     "2-18"
+    ]
+   },
+   "Elixir Storage": {
+    "cost": [
+     "2-20"
+    ],
+    "hp": [
+     "1-20"
+    ],
+    "time": [
+     "2-20"
+    ]
+   },
+   "Gold Mine": {
+    "cost": [
+     "2-18"
+    ],
+    "hp": [
+     "1-18"
+    ],
+    "time": [
+     "2-18"
+    ]
+   },
+   "Gold Storage": {
+    "cost": [
+     "2-20"
+    ],
+    "hp": [
+     "1-20"
+    ],
+    "time": [
+     "2-20"
+    ]
+   }
+  },
+  "siege": {
+   "Battle Blimp": {
+    "cost": [
+     "2-6"
+    ],
+    "dps": [
+     "1-6"
+    ],
+    "hp": [
+     "1-6"
+    ],
+    "req": [
+     "2-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   },
+   "Battle Drill": {
+    "cost": [
+     "2-6"
+    ],
+    "dps": [
+     "1-6"
+    ],
+    "hp": [
+     "1-6"
+    ],
+    "req": [
+     "2-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   },
+   "Flame Flinger": {
+    "cost": [
+     "2-6"
+    ],
+    "dps": [
+     "1-6"
+    ],
+    "hp": [
+     "1-6"
+    ],
+    "req": [
+     "2-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   },
+   "Log Launcher": {
+    "cost": [
+     "2-6"
+    ],
+    "dps": [
+     "1-6"
+    ],
+    "hp": [
+     "1-6"
+    ],
+    "req": [
+     "2-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   },
+   "Siege Barracks": {
+    "cost": [
+     "2-6"
+    ],
+    "hp": [
+     "1-6"
+    ],
+    "req": [
+     "2-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   },
+   "Sky Wagon": {
+    "cost": [
+     "2-4"
+    ],
+    "dps": [
+     "1-4"
+    ],
+    "hp": [
+     "1-4"
+    ],
+    "req": [
+     "2-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Stone Slammer": {
+    "cost": [
+     "2-6"
+    ],
+    "dps": [
+     "1-6"
+    ],
+    "hp": [
+     "1-6"
+    ],
+    "req": [
+     "2-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   },
+   "Troop Launcher": {
+    "cost": [
+     "2-4"
+    ],
+    "hp": [
+     "1-4"
+    ],
+    "req": [
+     "2-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Wall Wrecker": {
+    "cost": [
+     "2-6"
+    ],
+    "dps": [
+     "1-6"
+    ],
+    "hp": [
+     "1-6"
+    ],
+    "req": [
+     "2-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   }
+  },
+  "squads": {
+   "Baby Dragon Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Balloon Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Barch Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Dragons Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Giant Wizard Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Golem Witch Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Healer Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Hog Rider Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Miner Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Minion Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "P.E.K.K.A Titan Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   },
+   "Wall Breaker Squad": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   }
+  },
+  "super": {
+   "Ice Hound": {
+    "dps": [
+     "5-9"
+    ],
+    "hp": [
+     "5-9"
+    ]
+   },
+   "Inferno Dragon": {
+    "hp": [
+     "6-13"
+    ]
+   },
+   "Rocket Balloon": {
+    "dps": [
+     "8-14"
+    ],
+    "hp": [
+     "8-14"
+    ]
+   },
+   "Sneaky Goblin": {
+    "dps": [
+     "7-11"
+    ],
+    "hp": [
+     "7-11"
+    ]
+   },
+   "Super Archer": {
+    "dps": [
+     "8-15"
+    ],
+    "hp": [
+     "8-15"
+    ]
+   },
+   "Super Barbarian": {
+    "dps": [
+     "8-14"
+    ],
+    "hp": [
+     "8-14"
+    ]
+   },
+   "Super Bowler": {
+    "dps": [
+     "4-11"
+    ],
+    "hp": [
+     "4-11"
+    ]
+   },
+   "Super Dragon": {
+    "dps": [
+     "7-14"
+    ],
+    "hp": [
+     "7-14"
+    ]
+   },
+   "Super Giant": {
+    "dps": [
+     "9-15"
+    ],
+    "hp": [
+     "9-15"
+    ]
+   },
+   "Super Hog Rider": {
+    "dps": [
+     "10-16"
+    ],
+    "hp": [
+     "10-16"
+    ]
+   },
+   "Super Miner": {
+    "hp": [
+     "7-13"
+    ]
+   },
+   "Super Minion": {
+    "dps": [
+     "8-15"
+    ],
+    "hp": [
+     "8-15"
+    ]
+   },
+   "Super Valkyrie": {
+    "dps": [
+     "7-13"
+    ],
+    "hp": [
+     "7-13"
+    ]
+   },
+   "Super Wall Breaker": {
+    "hp": [
+     "7-15"
+    ]
+   },
+   "Super Witch": {
+    "dps": [
+     "5-9"
+    ],
+    "hp": [
+     "5-9"
+    ]
+   },
+   "Super Wizard": {
+    "dps": [
+     "9-15"
+    ],
+    "hp": [
+     "9-15"
+    ]
+   },
+   "Super Yeti": {
+    "dps": [
+     "3-9"
+    ],
+    "hp": [
+     "3-9"
+    ]
+   }
+  },
+  "townhall": {
+   "Town Hall": {
+    "cost": [
+     "2-19"
+    ],
+    "hp": [
+     "1-19"
+    ],
+    "time": [
+     "2-19"
+    ]
+   }
+  },
+  "traps": {
+   "Air Bomb": {
+    "cost": [
+     "2-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   },
+   "Bomb": {
+    "cost": [
+     "2-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   },
+   "Giant Bomb": {
+    "cost": [
+     "2-12"
+    ],
+    "time": [
+     "2-12"
+    ]
+   },
+   "Giga Bomb": {
+    "cost": [
+     "2-4"
+    ],
+    "time": [
+     "2-4"
+    ]
+   },
+   "Seeking Air Mine": {
+    "cost": [
+     "2-8"
+    ],
+    "time": [
+     "2-8"
+    ]
+   },
+   "Skeleton Trap": {
+    "cost": [
+     "2-6"
+    ],
+    "time": [
+     "2-6"
+    ]
+   },
+   "Spring Trap": {
+    "cost": [
+     "2-14"
+    ],
+    "time": [
+     "2-14"
+    ]
+   },
+   "Tornado Trap": {
+    "cost": [
+     "2-3"
+    ],
+    "time": [
+     "2-3"
+    ]
+   }
+  },
+  "walls": {
+   "Wall": {
+    "cost": [
+     "2-20"
+    ],
+    "hp": [
+     "1-20"
+    ]
+   }
+  }
+ }
+}

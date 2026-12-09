@@ -17,11 +17,19 @@ Every page is re-fetched each run: stat tables often live on subpages such as
 Differences that are intentional (the site deliberately shows something other
 than the wiki) can be recorded with --accept. They're stored with both values in
 scripts/wiki-check-accepted.json and come back if either value changes again.
+
+Upgrade costs, times, building-level requirements, HP and DPS come from the game's own
+files (scripts/import-game-data.py). Where the wiki disagrees with one of those cells, the
+check lists it under "Wiki disagrees with the game data" for information; it isn't a change
+to make and doesn't fail the check.
 Needs Python 3.9+ and BeautifulSoup (pip install beautifulsoup4).
 """
 import argparse, concurrent.futures, datetime, html, json, pathlib, re, sys, time, urllib.parse, urllib.request
 from decimal import Decimal, InvalidOperation
 from bs4 import BeautifulSoup
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import game_data  # noqa: E402  (scripts/game_data.py)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORK = ROOT / ".wiki-check"
@@ -55,7 +63,8 @@ CLASSIC_COLUMNS = {
 # Tables the site builds itself by combining other wiki pages; they can't be
 # matched to one wiki table, so they're listed as not checked.
 SITE_BUILT_TABLES = {"Unlock requirements", "Summoned skeleton attack modes", "Summoned skeleton stats (both modes)", "Hero Banner availability",
-                     "Giga Weapon by Town Hall", "Bomb Rush by ability level", "Upgrade stats", "Squad"}
+                     "Giga Weapon by Town Hall", "Bomb Rush by ability level", "Upgrade stats", "Squad",
+                     "Town Hall troop modes", "Town Hall troop details"}
 
 
 # ---------- fetching ----------
@@ -145,6 +154,7 @@ def cell(v):
     # Drop broken characters and footnote marks (dagger, double dagger) the wiki adds to some cells.
     s = s.replace("\ufffd", "").replace("\u2020", "").replace("\u2021", "").replace("–", "-").replace("—", "-").replace("−", "-").replace("\xa0", " ").replace(" ", "")
     s = re.sub(r"\s+", " ", s).strip()
+    s = s.replace("http://", "https://")  # the wiki mixes link schemes for the same file
     s = re.sub(r"(\d)\s+([dhms])\b", r"\1\2", s)
     s = re.sub(r"^(\d+) \(-\d+\)$", r"\1", s)  # squad housing space with its discount, "46 (-11)"
     if s in ("-", "N/A", "n/a", "None"):
@@ -370,7 +380,7 @@ table{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:8px}td,th
 th{background:#2d3139;color:#a3a8b3}.site{color:#f39a9a}.wiki{color:#8fe08f}.muted{color:#a3a8b3}.ok{color:#6fd06f}"""
     out = [f"<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Clash Ref data check</title><style>{css}</style>",
            f"<h1>Clash Ref data check</h1><p class=muted>{html.escape(extra['when'])} · {extra['pages']} wiki pages · {extra['items']} items · {extra['images']} images checked</p>"]
-    if not any(findings.values()) and not extra["edited"]:
+    if not any(v for k, v in findings.items() if k != "gamedata") and not extra["edited"]:
         out.append("<p class=ok>Everything matches the wiki.</p>")
     if findings["values"]:
         out.append(f"<h2>Stat differences ({sum(len(f['diffs']) for f in findings['values'])})</h2><p class=muted>Site value vs. the wiki's current value. Update data/, or run with --accept if the site is right.</p>")
@@ -389,6 +399,11 @@ th{background:#2d3139;color:#a3a8b3}.site{color:#f39a9a}.wiki{color:#8fe08f}.mut
                              ("errors", "Couldn't fetch", "")]:
         if findings[key]:
             out.append(f"<h2>{title} ({len(findings[key])})</h2>" + (f"<p class=muted>{note}</p>" if note else "") + "<ul>" + "".join(f"<li>{x}</li>" for x in findings[key]) + "</ul>")
+    if findings["gamedata"]:
+        out.append(f"<h2>Wiki disagrees with the game data ({len(findings['gamedata'])})</h2><p class=muted>For information. The site takes these cells from the game's own files (scripts/import-game-data.py), so nothing needs changing.</p>"
+                   "<table><tr><th>Item</th><th>Level / row</th><th>Column</th><th>Site (game data)</th><th>Wiki</th></tr>"
+                   + "".join(f"<tr><td>{html.escape(g['item'])}</td><td>{html.escape(g['row'])}</td><td>{html.escape(g['column'])}</td><td class=site>{html.escape(shown(g['site']))}</td><td class=wiki>{html.escape(shown(g['wiki']))}</td></tr>" for g in findings["gamedata"])
+                   + "</table>")
     if extra["edited"]:
         out.append(f"<h2>Wiki pages edited since the last run ({len(extra['edited'])})</h2><p class=muted>For reference. Only the sections above affect the site.</p><ul>"
                    + "".join(f"<li><a href='{WIKI}{urllib.parse.quote(p.replace(' ', '_'))}?diff=cur&oldid={old}'>{html.escape(p)}</a></li>" for p, old in extra["edited"]) + "</ul>")
@@ -415,7 +430,8 @@ def main():
     pages = sorted({page for *_, page, _ in items})
     snapshot_path = WORK / "pages.json"
     previous = json.loads(snapshot_path.read_text(encoding="utf-8")) if snapshot_path.exists() else {}
-    findings = {"values": [], "new": [], "tables": [], "images": [], "errors": []}
+    findings = {"values": [], "new": [], "tables": [], "images": [], "errors": [], "gamedata": []}
+    is_managed = game_data.managed_lookup()
 
     if args.offline:
         if not previous:
@@ -467,6 +483,9 @@ def main():
             for d in compare_table(site_t, wiki_t, special)[0]:
                 d["table"] = label
                 key = (page, u["n"], label, d["row"], d.get("column", d["kind"]), d.get("site", ""), d.get("wiki", ""))
+                if d["kind"] == "changed" and is_managed(meta["id"], u["n"], d["column"], d["row"]):
+                    findings["gamedata"].append({"cat": meta["label"], "item": u["n"], "page": page, **d})
+                    continue
                 if key in accepted_keys:
                     hidden += 1
                     continue
@@ -511,9 +530,10 @@ def main():
         print(f"  {f['cat']} / {f['item']}: {len(f['diffs'])}")
     for key, label in [("new", "New on wiki"), ("tables", "Couldn't compare"), ("images", "Broken images"), ("errors", "Fetch errors")]:
         print(f"{label}: {len(findings[key])}")
+    print(f"Wiki disagrees with the game data (no action needed): {len(findings['gamedata'])}")
     print(f"Wiki pages edited since last run: {len(edited)}")
     print(f"Report: {report}")
-    return 1 if any(findings.values()) else 0
+    return 1 if any(v for k, v in findings.items() if k != "gamedata") else 0
 
 
 if __name__ == "__main__":

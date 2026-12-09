@@ -2,7 +2,7 @@
   "id": "defenses",
   "label": "Defenses",
   "format": "wiki-review-v1",
-  "updated": "2026-11-03; Town Hall 19 update read Nov 25, 2026",
+  "updated": "2026-11-03; Town Hall 19 update read Dec 9, 2026",
   "units": [
     {
       "n": "Cannon",
@@ -4255,7 +4255,7 @@
               "19.2",
               "192",
               "2,700",
-              "4,200,000",
+              "4,000,000",
               "3d",
               "509",
               "11"
@@ -4443,7 +4443,7 @@
               "6.4",
               "5",
               "2,700",
-              "4,200,000",
+              "4,000,000",
               "3d",
               "509",
               "11"
@@ -6604,7 +6604,7 @@
               "2",
               "6,200",
               "365,000",
-              "14d",
+              "11d",
               "974",
               "18"
             ]
@@ -6639,7 +6639,7 @@
               "500",
               "6,200",
               "365,000",
-              "14d",
+              "11d",
               "974",
               "18"
             ]
@@ -6696,7 +6696,7 @@
               "150",
               "6,200",
               "365,000",
-              "14d",
+              "11d",
               "974",
               "18"
             ]
@@ -7321,12 +7321,12 @@
               "When the Spiky Tower readies itself for defense against an enemy unit"
             ],
             [
-              "File:SpikyTower reflect1.mp3",
+              "File:SpikyTower reflect1.mp3 https://clashofclans.fandom.com/wiki/File:SpikyTower_reflectloop1.mp3",
               "Spiky Tower spins and retaliates",
               "When the Tower reflects a spike back at the attacker"
             ],
             [
-              "File:SpikyTower hit1.mp3",
+              "https://clashofclans.fandom.com/wiki/File:SpikyTower_hit1.mp3",
               "Seeking spikes hit",
               "When the Spiky Tower's spikes hit something"
             ]
@@ -7772,7 +7772,7 @@
               "14 tiles",
               "15 tiles",
               "??",
-              "1.5 tiles"
+              "1 tile"
             ]
           ]
         },

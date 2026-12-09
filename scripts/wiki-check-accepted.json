@@ -1,0 +1,22 @@
+[
+ {
+  "page": "Super Hog Rider",
+  "item": "Super Hog Rider",
+  "table": "Statistics",
+  "row": "10",
+  "column": "Damage per Hit",
+  "site": "190",
+  "wiki": "180",
+  "note": "reviewed 2026-12-09: Super Hog Rider attacks once a second, so damage per hit equals DPS; game data has DPS 190/210 at levels 10/11 (wiki still shows the old 180/200)"
+ },
+ {
+  "page": "Super Hog Rider",
+  "item": "Super Hog Rider",
+  "table": "Statistics",
+  "row": "11",
+  "column": "Damage per Hit",
+  "site": "210",
+  "wiki": "200",
+  "note": "reviewed 2026-12-09: Super Hog Rider attacks once a second, so damage per hit equals DPS; game data has DPS 190/210 at levels 10/11 (wiki still shows the old 180/200)"
+ }
+]

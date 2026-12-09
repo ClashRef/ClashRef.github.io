@@ -68,7 +68,7 @@ function context(search, savedTH = null) {
    assert.equal(manifest.groups.flatMap(g=>g.cats).find(c=>c.id===id).img,spells.units[0].av);
  }
  const copy=JSON.parse(fs.readFileSync(path.join(root,'data/info.json')));
- assert.equal(Object.values(copy.entries).reduce((n,items)=>n+Object.keys(items).length,0),276);
+ assert.equal(Object.values(copy.entries).reduce((n,items)=>n+Object.keys(items).length,0),277);
  for(const items of Object.values(copy.entries)) for(const entry of Object.values(items)) {
    assert(entry.overview.length>30 && entry.strategy.length>30);
    assert(entry.source.revision>0 && entry.source.rawWikitextSHA256.length===64);
@@ -89,7 +89,7 @@ function context(search, savedTH = null) {
  assert.equal(ricochet.merge.result.name,'Ricochet Cannon');
  assert.equal(ricochet.merge.result.level,1);
  const equipment = JSON.parse(fs.readFileSync(path.join(root,'data/equip.json')));
- assert.equal(equipment.units.length,43);
+ assert.equal(equipment.units.length,44);
  for (const u of equipment.units) {
    const rows = u.tables.find(t=>t.columns[0]==='Level').rows;
    assert.deepEqual(Object.keys(u.hallByLevel),rows.map(r=>r[0]),u.n+' complete caps');

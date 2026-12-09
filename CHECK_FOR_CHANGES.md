@@ -8,10 +8,25 @@ The site is https://clashref.github.io, a static GitHub Pages site deployed from
 
 1. **Report first.** The default job is to run the check and report. Edit `data/` only if the user asked you to fix things. Commit and push only if the user asked you to publish or "push live". If the request is ambiguous, report and ask.
 2. **Pushing to `main` publishes immediately.** There is no staging site and no review step, so never push unverified values.
-3. **Values must be normal, current game values.** Never use event discounts (Hammer Jam, Gold Pass, boosts); the site shows normal costs and times. Event-only levels belong in `specialLevelTables`, not the normal tables.
-4. **Sources:** the Clash of Clans Fandom wiki through its API (the checker does this), cross-checked against Supercell's patch notes at https://supercell.com/en/games/clashofclans/blog/ for anything significant. Don't use old game-data dumps or third-party JSON repos.
-5. **The wiki can be wrong.** It lags game updates by days, has typos, and is occasionally vandalized. A difference is a lead, not proof. See "Triage" below.
+3. **Values must be normal, current game values.** Never use event discounts (Hammer Jam, Gold Pass, boosts); `data/` holds normal costs and times, and the site applies discounts only on screen, when a visitor chooses them. Event-only levels belong in `specialLevelTables`, not the normal tables.
+4. **Sources, in order of trust:**
+   - **Game data** for upgrade costs, times, the Lab/Hero Hall/Pet House/Blacksmith level needed, HP and DPS (ore costs for equipment). These come from exports of the game's own files, pinned in `scripts/game-data-manifest.json` and applied by `scripts/import-game-data.py` (section 0). Use only those two pinned exports; other dumps and JSON repos vary in quality, and some list each cost one level off.
+   - **The Clash of Clans Fandom wiki** (through its API; the checker does this) for everything else, and for items the exports don't have: supercharges, crafted defenses, Town Hall weapons, Guardians, Hero Banner and squad abilities.
+   - **Supercell's patch notes** at https://supercell.com/en/games/clashofclans/blog/ to cross-check anything significant.
+5. **The wiki can be wrong.** It lags game updates by days, has typos, and is occasionally vandalized; a full comparison in Dec 2026 found about 40 wiki errors in upgrade values. A difference is a lead, not proof. Never overwrite a game-data cell with a wiki value. See "Triage" below.
 6. **Never run `--accept` on your own.** It hides differences permanently. Only record ones the user has agreed are intentional.
+
+## 0. Bring game data up to date
+
+```
+python scripts/import-game-data.py            # compare data/ with the pinned exports; exit code 1 if anything differs
+python scripts/import-game-data.py --latest   # compare with the newest export versions instead
+python scripts/import-game-data.py --latest --apply   # write them, pin the new versions, rebuild levels.json
+```
+
+Run it after every game update, or when the checker reports a new level the site lacks. The exports usually update within a day or two of a game update: if `--latest` finds nothing new right after an update, wait for them rather than taking the wiki's numbers. Treat `--apply` like any other data edit (only when the user asked for fixes). It also rewrites the manifest's list of cells that come from the game data.
+
+The import only writes an item's main upgrade table, and other tables only where they repeat the main table's value; alternate modes (gear-ups, supercharges, a second attack mode, a Hog Glider's rider) keep their own wiki values. It also recomputes equipment ore totals. Columns derived from a game value but not in the exports (for example damage per hit) need a manual update: see "When a value changes, also check" below.
 
 ## 1. Run the checker
 
@@ -28,6 +43,7 @@ Exit code 0 means nothing to report and 1 means findings. Outputs, all in the gi
 - `findings.json`, the machine-readable results. Read this one. Keys:
   - `values`: one entry per item, `{cat, item, page, diffs}`. Each diff has a `kind`: `changed` (with `table`, `row`, `column`, `site`, `wiki`), `new row on wiki` (a level the site lacks, often a new max level), or `row only on site` (a level the wiki lacks).
   - `new`: wiki menu items the site doesn't have.
+  - `gamedata`: cells the site takes from the game data where the wiki shows something else. For information only: they don't fail the check and need no change. If the wiki's value later turns out right, the game exports will show it after the next import.
   - `tables`: site tables the checker couldn't match to a wiki table, usually because the wiki page's layout changed.
   - `images`: hotlinked image URLs that no longer return 200.
   - `errors`: pages that failed to download.
@@ -118,6 +134,7 @@ Known, already-reviewed cases. Report these as "known" rather than as new proble
   - Check the max-level tables on the Town Hall item in `townhall.json` (its four "… Maximum Levels" tables: resource, army, defense and trap buildings) for that building.
 - **Hall requirement changed:** update `hallByLevel` and the matching Town Hall "… Maximum Levels" table.
 - **Balance change in the compact format:** update `ch`.
+- **DPS changed by the game-data import:** update damage per hit to match where it's derived from DPS (DPS × attack speed; equal to DPS for one-second attacks such as Super Hog Rider). The wiki check then flags the old wiki value; ask the user before recording it as reviewed.
 - **Item renamed:** update its `n` and the key in `scripts/info-copy.txt`, then rebuild Info (see below). Also update any `SEARCH_ALIASES` key in `app.js`; `scripts/test-search.cjs` fails if an alias names a missing item.
 - **New Town Hall level:**
   - Raise `MAX_TH` in `app.js`.
@@ -170,7 +187,12 @@ Mention in your report which of these you checked, or say you didn't:
 
 ## 5. Events that change costs or times, and the banner
 
-The site always shows **normal** costs and times. When a time-limited event changes upgrade costs or times (for example Hammer Jam's 50% off), a banner under the header tells visitors that the numbers shown aren't discounted. The "To max" tab also estimates the discounted total.
+`data/` always holds **normal** costs and times. Visitors choose discounts themselves, and the site applies them on screen (in green, with the normal value in the tooltip):
+
+- **Gold Pass boost** (settings: None, 10%, 15% or 20%) lowers costs and times everywhere except equipment, including the Builder Base and pets. The choice resets when the month changes. It's handled in `app.js` (`GOLD_PASS_EXCLUDED`), not in the event list.
+- **Events** that discount appear in the banner with an "Apply" button and as a checkbox in settings, both off by default. An event's discount only covers the categories listed in its entry.
+
+Discounts multiply: a 20% Gold Pass with Hammer Jam's 50% is 0.8 × 0.5 = 60% off.
 
 Events are **scheduled**, not switched on and off by hand. Each event has a start and end date, and the site shows its banner and discount notes only during that window. An ended event disappears by itself, and an event added ahead of time appears on its start date with no further edit. Do this check on every run, even when the checker reports nothing.
 
@@ -182,12 +204,12 @@ Events are **scheduled**, not switched on and off by hand. Each event has a star
    - Super Troop boost costs;
    - event-only levels, or equipment sold in an event shop.
 
-   Ignore things the site doesn't show: Gold Pass boosts (the site already says they aren't included), cosmetics, and loot or reward events.
+   Ignore cosmetics and loot or reward events. Gold Pass boosts are a visitor setting, not an event; only report it if Supercell changes the boost steps or what the boosts cover.
 3. Where to look:
    - Supercell's news and patch notes at https://supercell.com/en/games/clashofclans/blog/
    - The wiki. Search it with `https://clashofclans.fandom.com/api.php?action=query&list=search&srsearch=<event name>&format=json`, then read the event's page through `action=parse` like other pages.
    - The user, who may have seen the in-game event calendar.
-4. For each relevant event, record its exact start and end dates (and time zone, if given), what it discounts, and by how much. If you can't confirm the dates from a source, say so and don't add or remove a banner.
+4. For each relevant event, record its exact start and end dates (and time zone, if given), what it discounts (which parts of the game), and by how much. If you can't confirm the dates from a source, say so and don't add or remove a banner.
 
 ### The event schedule
 
@@ -196,7 +218,8 @@ Everything about events lives in one place: the `<script type="application/json"
 ```json
 [
   {"name": "Hammer Jam", "start": "2026-11-01", "end": "2026-11-15", "costMultiplier": 0.5, "timeMultiplier": 0.5,
-   "banner": "Hammer Jam (Nov 1–15): costs & times shown are normal, not the 50% discount."}
+   "categories": ["elixir", "dark", "super", "espells", "dspells", "siege", "heroes", "pets", "squads", "defenses", "traps", "army", "resource", "walls", "townhall"],
+   "banner": "Hammer Jam (Nov 1–15): 50% off upgrade costs & times in the Home Village."}
 ]
 ```
 
@@ -204,10 +227,11 @@ Everything about events lives in one place: the `<script type="application/json"
 |---|---|
 | `name` | Event name, used in the notes ("With Hammer Jam's 50% off…"). |
 | `start`, `end` | Inclusive. `YYYY-MM-DD` means that day in the visitor's own time zone. For an exact cut-off, use an ISO time such as `2026-11-15T08:00:00Z`. |
-| `banner` | Plain text, not HTML: write `&` and `–` directly. Keep it short; it shows two lines on a phone with a chevron to expand. Pattern: `<Event> (<Mon D>–<D>): costs & times shown are normal, not the <N>% discount.` |
-| `costMultiplier`, `timeMultiplier` | Optional. The share that is paid: `0.5` means 50% off and `0.7` means 30% off. Include only what the event actually discounts. Leave both out for an event that doesn't discount (no estimate is shown). If the discount isn't the same for everything the site shows, leave them out rather than show a wrong estimate. |
+| `banner` | Plain text, not HTML: write `&` and `–` directly. Keep it short; it shows two lines on a phone with a chevron to expand. The site adds the "Apply" button after it. Pattern: `<Event> (<Mon D>–<D>): <N>% off upgrade costs & times in <where>.` |
+| `costMultiplier`, `timeMultiplier` | Optional. The share that is paid: `0.5` means 50% off and `0.7` means 30% off. Include only what the event actually discounts. Leave both out for an event that doesn't discount (no Apply button is shown). |
+| `categories` | Required with a multiplier. The category ids from `data/categories.json` the discount covers. Hammer Jam, for example, covers the Home Village but not supercharges, crafted defenses or equipment. If different parts of the game get different discounts, add one entry per discount, each with its own categories and short banner. |
 
-If two events overlap, both banners show. The first one with a multiplier drives the estimate.
+If two events overlap, both banners show, each with its own Apply button.
 
 ### What to do
 
@@ -261,7 +285,8 @@ Town Hall 19 shipped this way on Nov 17, 2026, with `TBA` left where the wiki ha
 Known after the Nov 25 refresh (report as known):
 
 - **Super Troop base research:** the Super Troop pages don't list it, so the checker can't compare it. It's copied from each base troop's row; after a base troop's research changes, update the matching Super Troop's table and `baseResearch`.
-- **Town Hall, "Building Maximum Levels", TH 19 Blacksmith:** the wiki says 9, but Blacksmith 10 needs TH 17 on the Blacksmith page, so the site keeps 10. The other Town Hall table differences come from the wiki moving columns around, not from changed numbers.
+- **Town Hall max-level tables (army buildings and traps, TH 16-19):** the wiki's Town Hall page is behind. On Dec 9, 2026 the site was set to match each building's own hall requirements, which the game data confirms: Spell Factory 9 at TH 16 and 10 at TH 17-18, Barracks 19 at TH 17, Blacksmith 10 at TH 17 and 11 at TH 18-19, Giant Bomb 12, Seeking Air Mine 8 and Giga Bomb 4 at TH 18-19, Air Bomb 14 at TH 19. The wiki shows one lower for each. The other Town Hall table differences come from the wiki moving columns and merging rows, not from changed numbers.
+- **Couldn't compare, on purpose (Dec 9, 2026):** Bat Spell's bat stats table (the wiki dropped it from the spell page; the site keeps the level 1 bat stats and now has a "Bat Level" column, 2 from spell level 9). Scattershot's Supercharges (its page dropped them, but the Supercharge page and Supercell's TH 19 notes keep them). Town Hall/Inferno Artillery (the wiki shows its single level without a Level column; the values match).
 - **Supercharges category vs the Supercharge page:** the overview page still lists the old Mortar, Inferno Tower, Firespitter and Revenge Tower charge costs; each building's own page has the cut ones, which the site uses.
 - **Longshot, Logger, Smasher levels 2-5:** the site uses Supercell's release-note costs; the wiki lists different ones.
 - **Revenge Tower level 2 build time (one table):** the wiki shows 14d, longer than before the update; left at 11d.

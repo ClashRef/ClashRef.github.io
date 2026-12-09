@@ -46,7 +46,7 @@ const short = (n) => n >= 1e6 ? (n / 1e6).toFixed(n % 1e6 ? 1 : 0).replace(/\.0$
 // ---- settings bar ----
 const thSel = $("#thSel");
 for (let i = 1; i <= MAX_TH; i++) thSel.insertAdjacentHTML("beforeend", `<option value="${i}">Town Hall ${i}</option>`);
-function syncSettings() { thSel.value = S.th; $("#onlyTH").checked = S.only; $("#thBadge").textContent = S.th; }
+function syncSettings() { thSel.value = S.th; $("#onlyTH").checked = S.only; $("#thBadge").textContent = S.th; syncDiscountControls(); }
 function selectTownHall(level) { S.th = level; S.lvl = {}; localStorage.setItem("cr.th", S.th); syncSettings(); render(); }
 thSel.onchange = () => selectTownHall(+thSel.value);
 function welcomeTownHall() {
@@ -196,7 +196,7 @@ function route() {
 // ---- views ----
 function footer() {
   return `
-  <footer class="src">Sources: stats, costs, times and images from the <a href="https://clashofclans.fandom.com/wiki/Clash_of_Clans_Wiki" target="_blank" rel="noopener">Clash of Clans Fandom wiki</a> (read Nov 25, 2026), including the Town Hall 19 update, the 2025\u20132026 cost and time cuts and the Oct 20, 2026 balance changes; checked against <a href="https://supercell.com/en/games/clashofclans/blog/" target="_blank" rel="noopener">Supercell's patch notes</a> through Nov 16, 2026. Unofficial fan reference, not affiliated with Supercell.</footer>`;
+  <footer class="src">Sources: upgrade costs, times, HP and DPS from the game's own files (game data of Nov 17, 2026, via the <a href="https://github.com/clashperk/clashofclans.js" target="_blank" rel="noopener">clashofclans.js</a> and <a href="https://github.com/ClashKingInc/ClashKingAssets" target="_blank" rel="noopener">ClashKing</a> exports); other stats and images from the <a href="https://clashofclans.fandom.com/wiki/Clash_of_Clans_Wiki" target="_blank" rel="noopener">Clash of Clans Fandom wiki</a> (read Dec 9, 2026), including the Town Hall 19 update, the 2025\u20132026 cost and time cuts and the Oct 20, 2026 balance changes; checked against <a href="https://supercell.com/en/games/clashofclans/blog/" target="_blank" rel="noopener">Supercell's patch notes</a> through Nov 16, 2026. Unofficial fan reference, not affiliated with Supercell.</footer>`;
 }
 function home() {
   setChrome("Clash Reference", false, false);
@@ -252,21 +252,21 @@ function unitView(cat, u) {
   let lvl = S.lvl[key] || mTH || levels[0]; if (!levels.includes(lvl)) lvl = mTH || levels[0];
   const row = u.l.find((r) => +r[0] === lvl) || u.l[0];
   const idx = levels.indexOf(lvl);
-  const R = resOf(cat, u);
-  const needs = +row[3 + k] ? `${cat.reqName} ${row[3 + k]} (TH${reqTH(cat, u, row)})` : unlockText(cat, u);
+  const R = resOf(cat, u), D = discountsFor(cat.id);
+  const needs =+row[3 + k] ? `${cat.reqName} ${row[3 + k]} (TH${reqTH(cat, u, row)})` : unlockText(cat, u);
   let html = `<div class="hero">${detailArtwork(cat, u, lvl)}
     <div class="lvpick"><button id="lvDown" ${idx <= 0 ? "disabled" : ""} aria-label="Lower level">&minus;</button><div class="lvnum">Level ${lvl}<small>${mTH ? "max " + mTH + " at TH" + S.th : "Unlock at TH " + u.u} \u00b7 ${maxAll} in game</small></div><button id="lvUp" ${idx < 0 || idx >= levels.length - 1 ? "disabled" : ""} aria-label="Higher level">+</button></div>
     ${levelUnlockNotice(reqTH(cat, u, row), S.th)}<div class="cap">${u.hs ? "Housing " + u.hs + " \u00b7 " : ""}Unlocks: ${esc(unlockText(cat, u))} \u00b7 Upgrades with ${R}</div>${cat.id === "heroes" ? `<a class="related-link" href="#/c/equip?hero=${encodeURIComponent(u.n)}" aria-label="See ${esc(u.n)} equipment">See equipment &rarr;</a>` : ""}${troopLink(cat, u)}</div>
     `;
   if (S.tab !== "info") html += `<div class="props">${u.c.map((c, i) => `<div><span>${esc(c)}</span><span>${fmt(row[1 + i])}</span></div>`).join("")}
-    <div><span>Upgrade cost</span><span>${isTBA(row[1 + k]) ? "TBA" : +row[1 + k] ? fmt(+row[1 + k]) + " " + R : "Unlocked with the " + cat.noun}</span></div>
-    <div><span>Upgrade time</span><span>${row[2 + k] || "\u2013"}</span></div><div><span>Needs</span><span>${needs}</span></div></div>`;
+    <div><span>Upgrade cost</span><span>${isTBA(row[1 + k]) ? "TBA" : +row[1 + k] ? discCell(+row[1 + k], "cost", D) + " " + R : "Unlocked with the " + cat.noun}</span></div>
+    <div><span>Upgrade time</span><span>${row[2 + k] ? discCell(row[2 + k], "time", D) : "\u2013"}</span></div><div><span>Needs</span><span>${needs}</span></div></div>`;
   const tab = S.tab;
   if (tab === "stats") {
     const rows = u.l;
     html += `<h3 class="sec">Upgrade stats</h3><div class="tblwrap"><table><thead><tr>${columnHeader("Level")}${columnHeader("Upgrade cost", R)}${columnHeader("Time")}${u.c.map((c) => columnHeader(c)).join("")}${columnHeader(cat.req)}${columnHeader("TH")}</tr></thead><tbody>
-    ${rows.map((r) => `<tr class="${+r[0] === lvl ? "sel " : ""}${reqTH(cat, u, r) > S.th ? "over" : ""}" data-l="${r[0]}"><td><b>${r[0]}</b></td><td class="cost">${isTBA(r[1 + k]) ? "TBA" : +r[1 + k] ? fmt(+r[1 + k]) : "\u2013"}</td><td>${r[2 + k] || "\u2013"}</td>${u.c.map((c, i) => `<td>${fmt(r[1 + i])}</td>`).join("")}<td>${+r[3 + k] || "\u2013"}</td><td>${reqTH(cat, u, r)}</td></tr>`).join("")}</tbody></table></div>
-    <p class="note">Cost (${R}) and time are to reach that level. ${cat.req} = ${cat.reqName} level required. Tap a row to select it. Swipe the table sideways for more columns.</p>`;
+    ${rows.map((r) => `<tr class="${+r[0] === lvl ? "sel " : ""}${reqTH(cat, u, r) > S.th ? "over" : ""}" data-l="${r[0]}"><td><b>${r[0]}</b></td><td class="cost">${isTBA(r[1 + k]) ? "TBA" : +r[1 + k] ? discCell(+r[1 + k], "cost", D) : "\u2013"}</td><td>${r[2 + k] ? discCell(r[2 + k], "time", D) : "\u2013"}</td>${u.c.map((c, i) => `<td>${fmt(r[1 + i])}</td>`).join("")}<td>${+r[3 + k] || "\u2013"}</td><td>${reqTH(cat, u, r)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">Cost (${R}) and time are to reach that level. ${cat.req} = ${cat.reqName} level required. Tap a row to select it. Swipe the table sideways for more columns.${D.list.length ? " " + esc(discountSummary(cat.id)) : ""}</p>`;
   } else if (tab === "info") {
     const P = [...(u.hs ? [["Housing space", u.hs]] : []), ["Preferred target", u.tg], ["Attack type", u.at], ["Movement speed", u.ms], ["Attack speed", u.sp], ["Range", u.rg], ...u.ex,
       ["Upgrade resource", R], ["Unlocks", unlockText(cat, u)], [`Max level at TH${S.th}`, mTH || "Not unlocked yet"], ["Max level in game", `${maxAll} (TH${reqTH(cat, u, u.l[u.l.length - 1])})`],
@@ -281,15 +281,15 @@ function unitView(cat, u) {
     const target = S.only ? mTH : maxAll;
     let cur = Math.min(S.cur[key] || 1, Math.max(target, 1));
     const left = u.l.filter((r) => +r[0] > cur && +r[0] <= target);
-    const cost = left.reduce((s, r) => s + (+r[1 + k] || 0), 0), time = left.reduce((s, r) => s + mins(r[2 + k]), 0);
+    const cost = left.reduce((s, r) => s + Math.round((+r[1 + k] || 0) * D.cost), 0), time = Math.round(left.reduce((s, r) => s + mins(r[2 + k]) * D.time, 0));
     const unknown = left.filter((r) => isTBA(r[1 + k]) || isTBA(r[2 + k])).length;
     html += `<h3 class="sec">Remaining to max</h3><div class="props maxbox">
       <div><span>My current level</span><span><select id="curSel">${Array.from({ length: Math.max(target, 1) }, (_, i) => `<option ${i + 1 === cur ? "selected" : ""}>${i + 1}</option>`).join("")}</select></span></div>
       <div><span>Target</span><span>Level ${target || "\u2013"} ${S.only ? "(max at TH" + S.th + ")" : "(max in game)"}</span></div>
       <div><span>Upgrades left</span><span>${left.length}</span></div>
-      <div><span>${R} needed</span><span class="big" style="color:var(--elix)">${fmt(cost)}</span></div>
-      <div><span>${cat.timeLabel || "Lab time"}</span><span class="big">${fmtMins(time)}</span></div></div>
-      ${unknown ? `<p class="note">${tbaNote(unknown)}</p>` : ""}<p class="note">${esc(discountNote(cost, time, R))}</p>`;
+      <div><span>${R} needed</span><span class="big${D.cost < 1 ? " disc" : ""}"${D.cost < 1 ? "" : ' style="color:var(--elix)"'}>${fmt(cost)}</span></div>
+      <div><span>${cat.timeLabel || "Lab time"}</span><span class="big${D.time < 1 ? " disc" : ""}">${fmtMins(time)}</span></div></div>
+      ${unknown ? `<p class="note">${tbaNote(unknown)}</p>` : ""}<p class="note">${esc(discountSummary(cat.id))}</p>`;
   }
   app.innerHTML = html + updateNote(cat) + footer();
   const go = (d) => { const n = levels[idx + d]; if (n) { S.lvl[key] = n; unitView(cat, u); } };
@@ -336,8 +336,11 @@ function reviewTotals(cat, u, table, levels, key) {
     if (!/^(?:\d+\s*[dhms]\s*)+$/.test(v || "")) return null;
     return [...v.matchAll(/(\d+)\s*([dhms])/g)].reduce((a, m) => a + +m[1] * ({d:86400,h:3600,m:60,s:1}[m[2]]), 0);
   };
-  const times = timeIndex < 0 ? [] : left.map((r) => seconds(r[timeIndex]));
-  return `<div class="props"><div><span>My current level</span><select id="reviewCurrent">${levels.map((v) => `<option ${v === current ? "selected" : ""}>${v}</option>`).join("")}</select></div><div><span>Target</span><span>Level ${levels[levels.length - 1]}</span></div>${costs.map(({c,i}) => `<div><span>${esc(c)}</span><span>${fmt(left.reduce((a,r) => a + parse(r[i]), 0))}</span></div>`).join("")}${u.upgradeTime === "Instant" ? `<div><span>Upgrade time</span><span>Instant</span></div>` : ""}${timeIndex >= 0 && !times.includes(null) ? `<div><span>Upgrade time</span><span>${fmtMins(Math.floor(times.reduce((a,b) => a+b,0) / 60))}</span></div>` : ""}</div>${unknown ? `<p class="note">${tbaNote(unknown)}</p>` : ""}<p class="note">Normal source-table values. Alternative payment columns are shown separately. Excludes prerequisite building upgrades.</p>`;
+  const D = discountsFor(cat.id);
+  const times = timeIndex < 0 ? [] : left.map((r) => { const s = seconds(r[timeIndex]); return s === null ? null : s * D.time; });
+  const costTotal = (c, i) => { const m = discountKind(c) === "cost" ? D.cost : 1; return {m, total: left.reduce((a, r) => a + Math.round(parse(r[i]) * m), 0)}; };
+  const costRows = costs.map(({c, i}) => { const {m, total} = costTotal(c, i); return `<div><span>${esc(c)}</span><span${m < 1 ? ' class="disc"' : ""}>${fmt(total)}</span></div>`; }).join("");
+  return `<div class="props"><div><span>My current level</span><select id="reviewCurrent">${levels.map((v) => `<option ${v === current ? "selected" : ""}>${v}</option>`).join("")}</select></div><div><span>Target</span><span>Level ${levels[levels.length - 1]}</span></div>${costRows}${u.upgradeTime === "Instant" ? `<div><span>Upgrade time</span><span>Instant</span></div>` : ""}${timeIndex >= 0 && !times.includes(null) ? `<div><span>Upgrade time</span><span${D.time < 1 ? ' class="disc"' : ""}>${fmtMins(Math.floor(times.reduce((a,b) => a+b,0) / 60))}</span></div>` : ""}</div>${unknown ? `<p class="note">${tbaNote(unknown)}</p>` : ""}<p class="note">${esc(discountSummary(cat.id))} Alternative payment columns are shown separately. Excludes prerequisite building upgrades.</p>`;
 }
 // Source-table previews deliberately do not infer hall limits from troop levels.
 // Multiple tables preserve alternate attack modes, abilities and resource costs.
@@ -448,11 +451,12 @@ function reviewUnit(cat, u) {
   const stored = String(S.lvl[key] || "");
   const selected = levels.includes(stored) ? stored : hallLevels[hallLevels.length - 1] || levels[0] || "1";
   const index = levels.indexOf(selected);
+  const D = discountsFor(cat.id);
   let html = reviewHallControl(cat) + (S.tab === "info" ? "" : reviewNotice(cat, u)) + `<div class="hero">${detailArtwork(cat, u, selected)}${u.quantityByHall ? quantityAtHall(u, reviewHall(cat)) > 0 ? `<p class="cap"><b>Qty ${quantityAtHall(u, reviewHall(cat))}</b> at ${cat.id.startsWith("bb") ? "BH" : "TH"}${reviewHall(cat)}</p>` : levelUnlockNotice(u.unlockHall, reviewHall(cat), cat.id.startsWith("bb") ? "BH" : "TH") : ""}${levels.length ? `<div class="lvpick"><button id="lvDown" ${index <= 0 ? "disabled" : ""} aria-label="Lower level">&minus;</button><div class="lvnum">${u.levelKind === "TH" ? esc(u.levelLabels[selected]) : `${cat.id === "supercharge" ? "Charge" : cat.id === "crafted" ? "Module level" : "Level"} ${esc(selected)}`}<small>${esc(reviewLevelCaption(cat, u))}</small></div><button id="lvUp" ${index >= levels.length - 1 ? "disabled" : ""} aria-label="Higher level">+</button></div>` : ""}${levelUnlockNotice(u.hallByLevel?.[selected], reviewHall(cat), cat.id.startsWith("bb") ? "BH" : "TH")}${u.mergeNotice ? `<p class="merge-notice">${esc(u.mergeNotice)}</p>` : ""}${troopLink(cat, u)}</div>${u.imageNote ? `<p class="note">${esc(u.imageNote)}</p>` : ""}`;
   const selectableRow = (t, r) => isUpgradeTable(t) && /^charge/i.test(t.columns[0]) === /^charge/i.test(table?.columns[0] || "") && levels.includes(r[0]);
   const renderTable = (t) => {
     const order = tableColumnOrder(t.columns);
-    return `<h3 class="sec">${esc(tableTitle(t, cat))}</h3>${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}<div class="tblwrap"><table${t.wrap ? ' class="wrap-table"' : ""}><thead><tr>${order.map((i) => columnHeader(t.columns[i])).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr ${selectableRow(t, r) ? `data-review-level="${esc(r[0])}"` : ""} class="${selectableRow(t, r) && r[0] === selected ? "sel " : ""}${reviewRowHall(u, t, r) > reviewHall(cat) ? "over" : ""}">${order.map((i) => `<td${/cost/i.test(t.columns[i]) ? ' class="cost"' : ''}>${i === 0 && t.markedLevels?.[r[0]] ? `<abbr title="${esc(t.markedLevels[r[0]])}">${esc(r[i])}*</abbr>` : esc(r[i] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `<h3 class="sec">${esc(tableTitle(t, cat))}</h3>${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}<div class="tblwrap"><table${t.wrap ? ' class="wrap-table"' : ""}><thead><tr>${order.map((i) => columnHeader(t.columns[i])).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr ${selectableRow(t, r) ? `data-review-level="${esc(r[0])}"` : ""} class="${selectableRow(t, r) && r[0] === selected ? "sel " : ""}${reviewRowHall(u, t, r) > reviewHall(cat) ? "over" : ""}">${order.map((i) => `<td${/cost/i.test(t.columns[i]) ? ' class="cost"' : ''}>${i === 0 && t.markedLevels?.[r[0]] ? `<abbr title="${esc(t.markedLevels[r[0]])}">${esc(r[i])}*</abbr>` : discCell(r[i] ?? "", discountKind(t.columns[i]), D)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   };
   if (S.tab === "images") {
     html += `<div class="imgs-list">${galleryEntries(u).map((i) => `<figure class="${i.level === +selected ? "sel" : ""}">${img(i.url, `${u.n}: ${i.label}`)}<figcaption>${esc(i.label)}</figcaption></figure>`).join("")}</div>`;
@@ -468,11 +472,11 @@ function reviewUnit(cat, u) {
     if (table) {
       const rawRow = table.rows.find((r) => r[0] === selected);
       const row = rawRow && equipmentRowAtHall(u, table, rawRow);
-      if (row) html += `<div class="props">${table.columns.map((c, i) => `<div><span>${esc(c)}</span><span>${esc(row[i] || "\u2013")}</span></div>`).join("")}</div>`;
+      if (row) html += `<div class="props">${table.columns.map((c, i) => `<div><span>${esc(c)}</span><span>${row[i] ? discCell(row[i], discountKind(c), D) : "\u2013"}</span></div>`).join("")}</div>`;
     }
     html += u.tables.map(renderTable).join("");
   }
-  html += `<p class="note">${u.source ? `Source: <a href="${esc(u.source)}" target="_blank" rel="noopener">${esc(u.n)} on Fandom</a> \u00b7 fetched ${esc(cat.updated)}.` : esc(u.sourceNote || "No wiki page yet.")} Normal values; no ${esc(DISCOUNT ? DISCOUNT.name : "event")} discount applied.</p>`;
+  html += `<p class="note">${u.source ? `Source: <a href="${esc(u.source)}" target="_blank" rel="noopener">${esc(u.n)} on Fandom</a> \u00b7 fetched ${esc(cat.updated)}.` : esc(u.sourceNote || "No wiki page yet.")} ${esc(discountSummary(cat.id))}</p>`;
   app.innerHTML = html;
   bindReviewHall(cat, () => reviewUnit(cat, u));
   if ($("#reviewCurrent")) $("#reviewCurrent").onchange = (e) => { S.cur[key] = e.target.value; reviewUnit(cat, u); };
@@ -566,15 +570,90 @@ function activeEvents(list, now = Date.now()) {
 }
 const EVENTS = (() => { try { return JSON.parse($("#events")?.textContent || "[]"); } catch { return []; } })();
 const ACTIVE_EVENTS = activeEvents(EVENTS);
-// The first running event that discounts costs or times drives the "To max" estimate.
-const DISCOUNT = ACTIVE_EVENTS.find((e) => e.costMultiplier < 1 || e.timeMultiplier < 1) || null;
-function discountNote(cost, time, resource, event = DISCOUNT) {
-  const base = "Gold Pass and other boosts aren't included.";
-  if (!event) return `Normal values. ${base}`;
-  const c = event.costMultiplier < 1 ? event.costMultiplier : 1, t = event.timeMultiplier < 1 ? event.timeMultiplier : 1;
-  const off = c === t ? `${Math.round((1 - c) * 100)}% off` : "discount";
-  const parts = [c < 1 && `${short(Math.round(cost * c))} ${resource}`, t < 1 && fmtMins(Math.round(time * t))].filter(Boolean);
-  return `Normal values. With ${event.name}'s ${off} it would be about ${parts.join(" and ")}. ${base}`;
+// ---- discounts: the visitor's Gold Pass boost plus any running event they switch on ----
+// data/ always holds normal values; discounts are applied only when drawing. Discounts
+// multiply (Hammer Jam's 50% with a 20% Gold Pass boost = 0.5 x 0.8, so 60% off).
+const GOLD_PASS_STEPS = [0, 10, 15, 20];
+const GOLD_PASS_EXCLUDED = ["equip"]; // ore costs aren't boosted
+const DISCOUNT_EVENTS = ACTIVE_EVENTS.filter((e) => e.costMultiplier < 1 || e.timeMultiplier < 1);
+// The pass resets every season, so a saved boost only lasts for the month it was chosen in.
+const seasonKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}`;
+function loadGoldPass() {
+  try { const v = JSON.parse(localStorage.getItem("cr.gp") || "null"); return v && v.season === seasonKey() && GOLD_PASS_STEPS.includes(v.pct) ? v.pct : 0; } catch { return 0; }
+}
+function loadEventChoices() {
+  try { const v = JSON.parse(localStorage.getItem("cr.events") || "[]"); return new Set(Array.isArray(v) ? v : []); } catch { return new Set(); }
+}
+S.gp = loadGoldPass();
+S.events = loadEventChoices();
+function eventOff(e) {
+  const c = e.costMultiplier ?? 1, t = e.timeMultiplier ?? 1, pct = (m) => `${Math.round((1 - m) * 100)}% off`;
+  return c === t ? pct(c) : t === 1 ? `${pct(c)} costs` : c === 1 ? `${pct(t)} times` : `${pct(c)} costs, ${pct(t)} times`;
+}
+function discountsFor(catId) {
+  const list = [];
+  if (S.gp && !GOLD_PASS_EXCLUDED.includes(catId)) list.push({label: `Gold Pass ${S.gp}%`, cost: 1 - S.gp / 100, time: 1 - S.gp / 100});
+  for (const e of DISCOUNT_EVENTS) {
+    if (S.events.has(e.name) && (e.categories || []).includes(catId)) list.push({label: `${e.name} ${eventOff(e)}`, cost: e.costMultiplier ?? 1, time: e.timeMultiplier ?? 1});
+  }
+  return {list, cost: list.reduce((m, d) => m * d.cost, 1), time: list.reduce((m, d) => m * d.time, 1)};
+}
+// Upgrade cost and time columns; boost costs, Wall Rings and stat timings stay as they are.
+const COST_COLUMN = /^(?:(?:Base )?Research |Build |Upgrade |Gear Up |Cumulative )?Cost(?:$| \(| \/)/i;
+const TIME_COLUMN = /^(?:(?:Base )?Research|Build|Upgrade|Gear Up) Time$/i;
+const discountKind = (column) => COST_COLUMN.test(column) && !/wall ring/i.test(column) ? "cost" : TIME_COLUMN.test(column) ? "time" : "";
+function durationSeconds(value) {
+  const s = String(value ?? "").trim();
+  if (!/^(?:\d+\s*[dhms]\s*)+$/.test(s)) return null;
+  return [...s.matchAll(/(\d+)\s*([dhms])/g)].reduce((a, m) => a + +m[1] * {d: 86400, h: 3600, m: 60, s: 1}[m[2]], 0);
+}
+function fmtDuration(seconds) {
+  let left = Math.round(seconds);
+  return [[86400, "d"], [3600, "h"], [60, "m"], [1, "s"]].map(([n, unit]) => { const q = Math.floor(left / n); left -= q * n; return q ? q + unit : ""; }).filter(Boolean).join(" ") || "0s";
+}
+// The discounted text for a plain number or duration, or null when nothing changes.
+function discountValue(value, kind, d) {
+  const m = d?.[kind];
+  if (!kind || !(m < 1)) return null;
+  if (kind === "cost") {
+    const text = String(value ?? "").trim();
+    const n = typeof value === "number" ? value : /^\d[\d,]*$/.test(text) ? Number(text.replaceAll(",", "")) : NaN;
+    return n > 0 ? fmt(Math.round(n * m)) : null;
+  }
+  const s = durationSeconds(value);
+  return s > 0 ? fmtDuration(s * m) : null;
+}
+function discCell(value, kind, d, shown = fmt(value)) {
+  const v = discountValue(value, kind, d);
+  return v === null ? esc(shown) : `<span class="disc" title="Normal: ${esc(shown)}">${esc(v)}</span>`;
+}
+function discountSummary(catId) {
+  const d = discountsFor(catId);
+  if (d.list.length) return `Green values include ${d.list.map((x) => x.label).join(" + ")}. Change this in settings (TH button).`;
+  const waiting = DISCOUNT_EVENTS.find((e) => (e.categories || []).includes(catId));
+  if (waiting) return `Normal values. ${waiting.name} is on: apply its ${eventOff(waiting)} from the banner or settings.`;
+  if (S.gp && GOLD_PASS_EXCLUDED.includes(catId)) return "Normal values. Gold Pass boosts don't apply to equipment.";
+  return "Normal values. Set your Gold Pass boost in settings (TH button).";
+}
+const gpSel = $("#gpSel"), eventToggles = $("#eventToggles"), hja = $("#hja");
+function saveChoice(key, value) { try { localStorage.setItem(key, value); } catch {} }
+function setGoldPass(pct) { S.gp = GOLD_PASS_STEPS.includes(pct) ? pct : 0; saveChoice("cr.gp", JSON.stringify({pct: S.gp, season: seasonKey()})); render(); }
+function setEventDiscount(name, on) { if (on) S.events.add(name); else S.events.delete(name); saveChoice("cr.events", JSON.stringify([...S.events])); render(); }
+eventToggles.innerHTML = DISCOUNT_EVENTS.map((e, i) => `<label class="chk"><input type="checkbox" data-event="${i}"> Apply ${esc(e.name)} (${esc(eventOff(e))})</label>`).join("");
+hja.innerHTML = DISCOUNT_EVENTS.map((e, i) => `<button type="button" class="hja-btn" data-event="${i}" aria-pressed="false"></button>`).join("");
+gpSel.onchange = () => setGoldPass(+gpSel.value);
+eventToggles.onchange = (ev) => { const i = ev.target?.dataset?.event; if (i !== undefined) setEventDiscount(DISCOUNT_EVENTS[+i].name, ev.target.checked); };
+hja.onclick = (ev) => { const b = ev.target?.closest?.("button[data-event]"); if (b) { const e = DISCOUNT_EVENTS[+b.dataset.event]; setEventDiscount(e.name, !S.events.has(e.name)); } };
+function syncDiscountControls() {
+  gpSel.value = String(S.gp);
+  eventToggles.querySelectorAll("input[data-event]").forEach((c) => (c.checked = S.events.has(DISCOUNT_EVENTS[+c.dataset.event].name)));
+  hja.querySelectorAll("button[data-event]").forEach((b) => {
+    const e = DISCOUNT_EVENTS[+b.dataset.event], on = S.events.has(e.name), named = DISCOUNT_EVENTS.length > 1 ? " " + e.name : "";
+    b.textContent = on ? `Applied${named} ✓` : `Apply${named}`;
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", `${on ? "Stop applying" : "Apply"} ${e.name} ${eventOff(e)}`);
+    b.classList.toggle("on", on);
+  });
 }
 // Event banner: clamp to 2 lines; chevron only when the text overflows.
 const hj = $("#hj"), hjt = $("#hjt"), hjc = $("#hjc");

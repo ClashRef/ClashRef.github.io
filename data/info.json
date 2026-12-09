@@ -1001,6 +1001,15 @@
      "rawWikitextSHA256": "69c10e7f305549df6795f85c4210f7ebabb3e3f94192cc8051291061506558de"
     }
    },
+   "Blizzard Axe": {
+    "overview": "Summons icy blizzards around the King that damage and slow nearby enemies, strongest at their centers, and boost his hitpoints. It has three uses with a short cooldown between them.",
+    "strategy": "Trigger it when the King is in the middle of a busy area, since the damage and slow are strongest at the center. Spread the three uses across the attack instead of spending them all in one spot.",
+    "source": {
+     "url": "https://clashofclans.fandom.com/wiki/Blizzard_Axe",
+     "revision": 627058,
+     "rawWikitextSHA256": "f3d8f00a0168edec68abcabb7db6b06849a5fee766cc3df4d09a562ce56eeab1"
+    }
+   },
    "Archer Puppet": {
     "overview": "Summons Archers and gives the Queen a brief invisibility window when her ability is used.",
     "strategy": "Use it to reset dangerous targeting while adding distractions. The Archers need protection if they spawn into splash damage.",

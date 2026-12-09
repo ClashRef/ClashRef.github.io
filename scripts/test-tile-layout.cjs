@@ -32,6 +32,6 @@ const image = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www
         assert.deepEqual(failures, [], `Clipping at ${width}px / ${size}px text`);
       }
     }
-    console.log('All 43 equipment labels fit at six viewport widths with normal and doubled text; icons remain square.');
+    console.log('All 44 equipment labels fit at six viewport widths with normal and doubled text; icons remain square.');
   } finally { await browser.close(); }
 })().catch(e => {console.error(e); process.exitCode = 1;});

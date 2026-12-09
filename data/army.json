@@ -2,7 +2,7 @@
   "id": "army",
   "label": "Army Buildings",
   "format": "wiki-review-v1",
-  "updated": "2026-11-03; Town Hall 19 update read Nov 25, 2026",
+  "updated": "2026-11-03; Town Hall 19 update read Dec 9, 2026",
   "units": [
     {
       "n": "Army Camp",
@@ -2224,6 +2224,7 @@
             "Ore Capacity / Starry Ore",
             "Maximum Equipment Level / Common",
             "Maximum Equipment Level / Epic",
+            "Maximum Equipment Level / Legendary",
             "Build Cost (Elixir) / Build Cost",
             "Build Time",
             "Experience Gained",
@@ -2239,6 +2240,7 @@
               "200",
               "9",
               "12",
+              "15",
               "600,000",
               "12h",
               "207",
@@ -2253,6 +2255,7 @@
               "300",
               "9",
               "12",
+              "15",
               "1,200,000",
               "1d",
               "293",
@@ -2267,6 +2270,7 @@
               "400",
               "12",
               "15",
+              "18",
               "2,300,000",
               "2d",
               "415",
@@ -2281,6 +2285,7 @@
               "500",
               "12",
               "15",
+              "18",
               "3,000,000",
               "3d",
               "509",
@@ -2295,6 +2300,7 @@
               "600",
               "15",
               "18",
+              "21",
               "5,000,000",
               "4d",
               "587",
@@ -2309,6 +2315,7 @@
               "700",
               "15",
               "18",
+              "21",
               "6,200,000",
               "4d 12h",
               "623",
@@ -2323,6 +2330,7 @@
               "800",
               "18",
               "21",
+              "24",
               "9,200,000",
               "5d",
               "657",
@@ -2337,6 +2345,7 @@
               "900",
               "18",
               "24",
+              "27",
               "10,000,000",
               "6d",
               "720",
@@ -2351,6 +2360,7 @@
               "1,000",
               "18",
               "27",
+              "30",
               "11,000,000",
               "7d",
               "777",
@@ -2365,10 +2375,26 @@
               "1,000",
               "18",
               "27",
+              "30",
               "17,000,000",
               "10d",
               "929",
               "17"
+            ],
+            [
+              "11",
+              "N/A",
+              "1,700",
+              "50,000",
+              "5,000",
+              "1,000",
+              "18",
+              "27",
+              "33",
+              "31,000,000",
+              "15d 12h",
+              "1,157",
+              "18"
             ]
           ]
         }
@@ -2408,7 +2434,8 @@
         "7": 14,
         "8": 15,
         "9": 16,
-        "10": 17
+        "10": 17,
+        "11": 18
       },
       "levelImages": {
         "1": {
@@ -2448,6 +2475,10 @@
           "url": "https://static.wikia.nocookie.net/clashofclans/images/e/e8/Blacksmith9.png/revision/latest?cb=20231213085713"
         },
         "10": {
+          "file": "File:Blacksmith9.png",
+          "url": "https://static.wikia.nocookie.net/clashofclans/images/e/e8/Blacksmith9.png/revision/latest?cb=20231213085713"
+        },
+        "11": {
           "file": "File:Blacksmith9.png",
           "url": "https://static.wikia.nocookie.net/clashofclans/images/e/e8/Blacksmith9.png/revision/latest?cb=20231213085713"
         }
