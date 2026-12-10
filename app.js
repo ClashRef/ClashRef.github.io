@@ -82,10 +82,10 @@ const imgFor = (u, lvl) => {
   for (const [url, range] of u.img) { const [a, b] = String(range).split("-").map(Number); if (lvl >= a && lvl <= (b || a)) return url; }
   return u.img[u.img.length - 1][0];
 };
-function levelPill(level, fullMax, fallback, kind = "Lv") {
+function levelPill(level, fullMax, fallback, kind = "Lv", extra = "") {
   const full = level > 0 && level === fullMax;
   const maximum = kind === "Qty" ? "Maximum quantity in game" : "Maximum level in game";
-  return `<span class="sub${full ? " full-max" : ""}"${full ? ` title="${maximum}" aria-label="${kind} ${level}, ${maximum.toLowerCase()}"` : ''}>${level ? kind + " " + level : esc(fallback)}</span>`;
+  return `<span class="sub${extra}${full ? " full-max" : ""}"${full ? ` title="${maximum}" aria-label="${kind} ${level}, ${maximum.toLowerCase()}"` : ''}>${level ? kind + " " + level : esc(fallback)}</span>`;
 }
 const img = (src, alt, cls = "") => `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="${cls === "av" || cls === "lv" ? "eager" : "lazy"}" referrerpolicy="no-referrer">`;
 // Keep source labels in tooltips/accessibility text; only compact their presentation.
@@ -309,7 +309,7 @@ function setChrome(t, back, tabs) { titleEl.textContent = t; document.title = t 
 }
 
 const reviewHall = (cat) => cat.id.startsWith("bb") ? Number(localStorage.getItem("cr.bh") || 10) : S.th;
-const quantityAtHall = (u, hall) => Math.max(0, ...Object.entries(u.quantityByHall || {}).filter(([h]) => +h <= hall).map(([, qty]) => qty));
+const quantityAtHall = (u, hall, counts = u.quantityByHall) => Math.max(0, ...Object.entries(counts || {}).filter(([h]) => +h <= hall).map(([, qty]) => qty));
 function reviewHallControl(cat) {
   return cat.id.startsWith("bb") ? `<p class="note"><label>Builder Hall <select id="reviewHall">${Array.from({length: 10}, (_, i) => `<option value="${i + 1}" ${reviewHall(cat) === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label></p>` : "";
 }
@@ -368,11 +368,14 @@ function reviewCategory(cat) {
     const removed = u.removedAtTH && hall >= u.removedAtTH;
     const locked = max === 0 || (unlock && hall < unlock);
     const badge = u.placeholderOnly && !locked && !removed ? levelPill(0, 0, "Lv TBA") : u.quantityByHall && quantityAtHall(u, hall) > 0 ? levelPill(quantityAtHall(u, hall), Math.max(...Object.values(u.quantityByHall)), "", "Qty") : removed ? levelPill(0, 0, removedText(u)) : caps ? levelPill(max, Math.max(...Object.keys(caps).map(Number)), `Unlock at ${cat.id.startsWith("bb") ? "BH" : "TH"} ${unlock}`, cat.id === "supercharge" ? "Charge" : cat.id === "crafted" ? "Module" : u.levelKind || "Lv") : levelPill(0, 0, unlock ? locked ? `Unlock at ${cat.id.startsWith("bb") ? "BH" : "TH"} ${unlock}` : u.n === "B.O.B Control" ? "Task upgrades" : "Available" : u.pill || "Hall cap unverified");
+    // Walls show how many pieces the hall allows (top left) beside their level (top right).
+    const pieces = u.countByHall && !locked ? quantityAtHall(u, hall, u.countByHall) : 0;
+    const qty = pieces ? levelPill(pieces, Math.max(...Object.values(u.countByHall)), "", "Qty", " qty") : "";
     const building = isBuildingCategory(cat);
     const imageLevel = max || Math.min(...Object.keys(caps || {1: 1}).map(Number));
     const source = building ? buildingImage(u, imageLevel, hall)?.url || u.av : u.av;
     const artwork = building ? `<span class="tile-art">${img(source, caps && cat.id !== "supercharge" ? `${u.n} level ${imageLevel * (u.imageLevelMultiplier || 1)}` : u.n)}</span>` : source ? img(source, u.n) : "";
-    return `<a class="tile unit${building ? " building" : ""}${cat.id === "defenses" ? " defense" : ""}${locked || removed ? " locked" : ""}" href="${removed && u.movedTo ? u.movedTo : groups[u.n] ? `#/c/${cat.id}?group=${groupSlug(u.n)}` : `#/c/${targetCat}/${encodeURIComponent(u.n)}${suffix}`}">${artwork}${badge}<span class="lbl">${esc(building ? buildingLabel(u.n) : u.n)}</span></a>`;
+    return `<a class="tile unit${building ? " building" : ""}${cat.id === "defenses" ? " defense" : ""}${locked || removed ? " locked" : ""}" href="${removed && u.movedTo ? u.movedTo : groups[u.n] ? `#/c/${cat.id}?group=${groupSlug(u.n)}` : `#/c/${targetCat}/${encodeURIComponent(u.n)}${suffix}`}">${artwork}${qty}${badge}<span class="lbl">${esc(building ? buildingLabel(u.n) : u.n)}</span></a>`;
   };
   const tiles = cat.id === "equip" ? heroes.map((name) => {
     const items = list.filter((u) => u.hero === name);
@@ -387,8 +390,18 @@ function reviewCategory(cat) {
   const filter = cat.id === "equip" ? `<div class="equipment-filter"><label for="heroFilter">Hero</label><select id="heroFilter"><option value="">All heroes</option>${heroes.map((name) => `<option value="${esc(name)}" ${name === hero ? "selected" : ""}>${esc(name)}</option>`).join("")}</select>${hero ? `<a href="#/c/equip">All equipment</a>` : ""}</div>` : "";
   app.innerHTML = reviewHallControl(cat) + filter + reviewNotice(cat) + `<div class="grid units">${tiles}</div>`;
   bindReviewHall(cat, () => reviewCategory(cat));
+  fitQtyPills();
   if (cat.id === "equip") $("#heroFilter").onchange = (e) => { location.hash = "#/c/equip" + (e.target.value ? "?hero=" + encodeURIComponent(e.target.value) : ""); };
 }
+// A wall's Qty pill drops just below the level pill when the tile is too narrow for both side by side.
+function fitQtyPills() {
+  for (const qty of app.querySelectorAll(".tile .sub.qty")) {
+    const level = qty.parentElement.querySelector(".sub:not(.qty)");
+    qty.style.top = "";
+    if (level && qty.getBoundingClientRect().right + 3 > level.getBoundingClientRect().left) qty.style.top = level.offsetTop + level.offsetHeight + 3 + "px";
+  }
+}
+window.addEventListener("resize", fitQtyPills);
 function galleryEntries(u) {
   if (u.levelImages) return Object.entries(u.levelImages).sort(([a], [b]) => +a - +b).map(([level, image]) => ({...image, level: +level, label: u.levelLabels?.[level] || `Level ${level}`}));
   const stem = u.n.split("/")[0].toLowerCase().replace(/[^a-z0-9]/g, "");

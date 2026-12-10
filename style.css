@@ -45,6 +45,7 @@ h2.group{margin:18px 4px 10px;font-size:14px;text-transform:uppercase;letter-spa
 .tile.unit.building .tile-art{display:block;position:relative;width:100%;min-width:0;aspect-ratio:1}
 .tile.unit.building .tile-art img{display:block;position:absolute;top:26px;left:8px;width:calc(100% - 16px);height:calc(100% - 34px);aspect-ratio:auto;object-fit:contain;object-position:center}
 .tile.unit .sub{top:6px;bottom:auto;right:4px;left:auto;background:#000c;color:#fff}
+.tile.unit .sub.qty{left:4px;right:auto}
 .tile.unit .sub.full-max{border:1px solid #ffd36b;color:#ffd36b;background:#342507ed;box-shadow:0 0 5px #ffd36b40}
 .tile.locked{filter:grayscale(1);opacity:.5}
 .equipment-group{grid-column:1/-1;margin:2px 0 -4px;padding:4px 0;font-size:13px;line-height:1.3;color:var(--acc2);border-bottom:1px solid var(--line)}

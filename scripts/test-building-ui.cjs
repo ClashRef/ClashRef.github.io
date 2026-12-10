@@ -57,7 +57,15 @@ function expectedImage(u, level, hall) {
               if (u.quantityByHall && hall >= unlock) assert((await tile.innerText()).includes(`Qty ${Math.max(0,...Object.entries(u.quantityByHall).filter(([h])=>+h<=hall).map(([,q])=>q))}`));
               const quantity = u.quantityByHall ? Math.max(0,...Object.entries(u.quantityByHall).filter(([h])=>+h<=hall).map(([,q])=>q)) : null;
               const full = quantity !== null ? quantity > 0 && quantity === Math.max(...Object.values(u.quantityByHall)) : max > 0 && max === Math.max(...Object.keys(u.hallByLevel).map(Number)) && !(u.removedAtTH && hall >= u.removedAtTH) && !u.placeholderOnly;
-              assert.equal(await tile.locator('.full-max').count(), full ? 1 : 0);
+              assert.equal(await tile.locator('.sub:not(.qty).full-max').count(), full ? 1 : 0);
+              // Walls also show their piece count on the left, below the level pill when both won't fit on one line.
+              const pieces = u.countByHall && hall >= unlock ? Math.max(0,...Object.entries(u.countByHall).filter(([h])=>+h<=hall).map(([,q])=>q)) : 0;
+              assert.equal(await tile.locator('.sub.qty').count(), pieces ? 1 : 0, `${id}/${u.n} qty pill at hall ${hall}`);
+              if (pieces) {
+                assert.equal(await tile.locator('.sub.qty').innerText(), `Qty ${pieces}`);
+                const [q, l, t] = await Promise.all(['.sub.qty', '.sub:not(.qty)', ''].map(s => (s ? tile.locator(s) : tile).boundingBox()));
+                assert(q.x - t.x < 8 && (q.x + q.width <= l.x || q.y >= l.y + l.height), `${engine.name()} ${width}px ${id}/${u.n} pills don't overlap`);
+              }
             }
             const failures = await page.locator('.tile.building').evaluateAll(cards => cards.flatMap(card => {
               const b = card.getBoundingClientRect(), label = card.querySelector('.lbl').getBoundingClientRect(), art = card.querySelector('.tile-art').getBoundingClientRect();

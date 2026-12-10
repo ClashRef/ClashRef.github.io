@@ -9,6 +9,18 @@
       "av": "https://static.wikia.nocookie.net/clashofclans/images/f/fb/Wall1B.png/revision/latest?cb=20170927102315",
       "source": "https://clashofclans.fandom.com/wiki/Wall/Builder_Base",
       "revision": null,
+      "countByHall": {
+        "1": 10,
+        "2": 20,
+        "3": 50,
+        "4": 75,
+        "5": 100,
+        "6": 120,
+        "7": 140,
+        "8": 160,
+        "9": 180
+      },
+      "countSource": "Cumulative wall pieces per hall, from the game-data export (ClashKingAssets buildings.json, hall unlocks).",
       "tables": [
         {
           "heading": "Statistics",

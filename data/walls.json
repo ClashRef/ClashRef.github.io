@@ -9,6 +9,21 @@
       "av": "https://static.wikia.nocookie.net/clashofclans/images/7/74/Wall1.png/revision/latest?cb=20171205125404",
       "source": "https://clashofclans.fandom.com/wiki/Wall",
       "revision": null,
+      "countByHall": {
+        "2": 25,
+        "3": 50,
+        "4": 75,
+        "5": 100,
+        "6": 125,
+        "7": 175,
+        "8": 225,
+        "9": 250,
+        "10": 275,
+        "11": 300,
+        "14": 325,
+        "19": 350
+      },
+      "countSource": "Cumulative wall pieces per hall, from the game-data export (ClashKingAssets buildings.json, hall unlocks).",
       "tables": [
         {
           "heading": "Statistics / Home Village",
