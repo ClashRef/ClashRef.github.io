@@ -65,10 +65,17 @@ function welcomeTownHall() {
 }
 $("#onlyTH").onchange = (e) => { S.only = e.target.checked; localStorage.setItem("cr.only", S.only ? "1" : "0"); render(); };
 $("#settingsBtn").onclick = () => { const p = $("#settings"); p.hidden = !p.hidden; $("#settingsBtn").setAttribute("aria-expanded", String(!p.hidden)); };
+// A category hidden from Home is shown at the top of the category that leads with it
+// (Walls inside Defenses), so Back from its items returns there instead of to its own page.
+const hostCat = (id) => CATS?.groups.flatMap((g) => g.cats).find((c) => c.leadingCategories?.includes(id))?.id;
 backBtn.onclick = () => {
   const r = route();
-  if (r.group) { location.hash = r.unit ? `#/c/${r.cat}?group=${encodeURIComponent(r.group)}` : `#/c/${r.cat}`; return; }
-  location.hash = r.unit ? `#/c/${r.cat}${r.cat === "equip" && r.hero ? "?hero=" + encodeURIComponent(r.hero) : ""}` : r.cat === "equip" && r.hero ? `#/c/heroes/${encodeURIComponent(r.hero)}` : "#/";
+  // Pages opened from a link on another page ("See Super Barbarian", a Guardians tile on Town Hall) carry ?from= so Back returns there.
+  const from = r.from ? "&from=" + encodeURIComponent(r.from) : "";
+  if (r.group) { location.hash = r.unit ? `#/c/${r.cat}?group=${encodeURIComponent(r.group)}${from}` : r.from || `#/c/${r.cat}`; return; }
+  if (r.from) { location.hash = r.from; return; }
+  const host = hostCat(r.cat);
+  location.hash = r.unit ? `#/c/${host || r.cat}${r.cat === "equip" && r.hero ? "?hero=" + encodeURIComponent(r.hero) : ""}` : r.cat === "equip" && r.hero ? `#/c/heroes/${encodeURIComponent(r.hero)}` : host ? `#/c/${host}` : "#/";
 };
 tabsEl.querySelectorAll("button").forEach((b) => (b.onclick = () => { S.tab = b.dataset.tab; localStorage.setItem("cr.tab", S.tab); render(); }));
 
@@ -190,7 +197,8 @@ function prefetchAll() {
 function route() {
   const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
   const p = path.split("/").map(decodeURIComponent);
-  return p[0] === "c" ? {cat: p[1], unit: p[2], hero: new URLSearchParams(query).get("hero") || "", group: new URLSearchParams(query).get("group") || ""} : {};
+  const q = new URLSearchParams(query);
+  return p[0] === "c" ? {cat: p[1], unit: p[2], hero: q.get("hero") || "", group: q.get("group") || "", from: q.get("from") || ""} : {};
 }
 
 // ---- views ----
@@ -230,8 +238,10 @@ function troopConnection(cat, u) {
 }
 function troopLink(cat, u) {
   const link = troopConnection(cat, u);
-  return link ? `<div class="troop-connection"><a class="related-link" href="#/c/${link.cat}/${encodeURIComponent(link.name)}">See ${esc(link.name)} &rarr;</a><p>Boost requires ${esc(link.base)} level ${link.level} \u00b7 TH${link.th}</p></div>` : "";
+  return link ? `<div class="troop-connection"><a class="related-link" href="#/c/${link.cat}/${encodeURIComponent(link.name)}?from=${fromHere()}">See ${esc(link.name)} &rarr;</a><p>Boost requires ${esc(link.base)} level ${link.level} \u00b7 TH${link.th}</p></div>` : "";
 }
+// The current page as a ?from= target, without its own from so links don't nest.
+const fromHere = () => { const [path, query = ""] = location.hash.split("?"), q = new URLSearchParams(query); q.delete("from"); return encodeURIComponent(path + (String(q) ? "?" + q : "")); };
 const isBuildingCategory = (cat) => ["defenses", "traps", "army", "resource", "walls", "townhall", "crafted", "supercharge", "bbdefenses", "bbtraps", "bbbuildings", "bbwalls"].includes(cat.id);
 const buildingLabel = (name) => name.replace(/\/Builder Base$/, "").replace(/^Town Hall\//, "");
 function levelUnlockNotice(required, current, kind = "TH") {
@@ -356,7 +366,7 @@ function reviewCategory(cat) {
   const hall = reviewHall(cat);
   const hero = cat.id === "equip" ? route().hero || "" : "";
   const heroes = cat.id === "equip" ? [...new Set(cat.units.map((u) => u.hero))] : [];
-  const suffix = hero ? "?hero=" + encodeURIComponent(hero) : groupTile ? "?group=" + groupSlug(groupTile) : "";
+  const suffix = hero ? "?hero=" + encodeURIComponent(hero) : groupTile ? "?group=" + groupSlug(groupTile) + (route().from ? "&from=" + encodeURIComponent(route().from) : "") : "";
   const meta = CATS.groups.flatMap((g) => g.cats).find((c) => c.id === cat.id);
   const linked = (meta?.leadingCategories || []).flatMap((id) => (CACHE[id]?.units || []).map((u) => ({u, id})));
   const list = [...linked.map((item) => item.u), ...cat.units].filter((u) => (!hero || u.hero === hero) && (groupTile ? groups[groupTile].includes(u.n) : !inGroups.has(u.n)));
@@ -375,7 +385,7 @@ function reviewCategory(cat) {
     const imageLevel = max || Math.min(...Object.keys(caps || {1: 1}).map(Number));
     const source = building ? buildingImage(u, imageLevel, hall)?.url || u.av : u.av;
     const artwork = building ? `<span class="tile-art">${img(source, caps && cat.id !== "supercharge" ? `${u.n} level ${imageLevel * (u.imageLevelMultiplier || 1)}` : u.n)}</span>` : source ? img(source, u.n) : "";
-    return `<a class="tile unit${building ? " building" : ""}${cat.id === "defenses" ? " defense" : ""}${locked || removed ? " locked" : ""}" href="${removed && u.movedTo ? u.movedTo : groups[u.n] ? `#/c/${cat.id}?group=${groupSlug(u.n)}` : `#/c/${targetCat}/${encodeURIComponent(u.n)}${suffix}`}">${artwork}${qty}${badge}<span class="lbl">${esc(building ? buildingLabel(u.n) : u.n)}</span></a>`;
+    return `<a class="tile unit${building ? " building" : ""}${cat.id === "defenses" ? " defense" : ""}${locked || removed ? " locked" : ""}" href="${removed && u.movedTo ? u.movedTo + (u.movedTo.includes("?") ? "&" : "?") + "from=" + fromHere() : groups[u.n] ? `#/c/${cat.id}?group=${groupSlug(u.n)}` : `#/c/${targetCat}/${encodeURIComponent(u.n)}${suffix}`}">${artwork}${qty}${badge}<span class="lbl">${esc(building ? buildingLabel(u.n) : u.n)}</span></a>`;
   };
   const tiles = cat.id === "equip" ? heroes.map((name) => {
     const items = list.filter((u) => u.hero === name);
@@ -551,6 +561,8 @@ async function render() {
       const walls = CATS.groups.flatMap((g) => g.cats).find((c) => c.id === "bbwalls");
       if (walls && categoryPath(walls)) { location.hash = "#/c/bbwalls/" + encodeURIComponent(r.unit); return; }
     }
+    // Hidden categories have no page of their own; open the category that shows them.
+    if (!r.unit && hostCat(r.cat)) { location.replace?.("#/c/" + hostCat(r.cat)); return; }
     const cat = await loadCat(r.cat);
     if (version !== scrollVersion) return;
     if (!cat) { location.hash = "#/"; return; }

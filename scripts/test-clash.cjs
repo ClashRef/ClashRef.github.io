@@ -188,10 +188,10 @@ function context(search, savedTH = null) {
    const baseCat=bases.elixir.units.some(u=>u.n===boosted.baseTroop)?'elixir':'dark';
    ctx.testCat=superTroops;ctx.testUnit=boosted;
    vm.runInContext("S.tab='stats'; unitView(testCat,testUnit)",ctx);
-   assert(html().includes(`href="#/c/${baseCat}/${encodeURIComponent(boosted.baseTroop)}"`),boosted.n+' links to its base');
+   assert(html().includes(`href="#/c/${baseCat}/${encodeURIComponent(boosted.baseTroop)}?from=`),boosted.n+' links to its base');
    ctx.testCat=bases[baseCat];ctx.testUnit=bases[baseCat].units.find(u=>u.n===boosted.baseTroop);
    vm.runInContext('unitView(testCat,testUnit)',ctx);
-   assert(html().includes(`href="#/c/super/${encodeURIComponent(boosted.n)}"`),boosted.baseTroop+' links to its Super Troop');
+   assert(html().includes(`href="#/c/super/${encodeURIComponent(boosted.n)}?from=`),boosted.baseTroop+' links to its Super Troop');
    assert(html().includes(`level ${boosted.baseLevelRequired}`));
    assert(html().includes(`TH${boosted.unlockTH}`));
  }

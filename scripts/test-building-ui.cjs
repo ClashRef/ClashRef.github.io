@@ -34,8 +34,10 @@ function expectedImage(u, level, hall) {
           const cat = cats[id];
           const displayed = [...(id === "defenses" ? cats.walls.units : id === "bbdefenses" ? cats.bbwalls.units : []), ...cat.units.filter(u=>!grouped(cat).has(u.n))];
           await page.evaluate(id => {location.hash = `#/c/${id}`;}, id);
-          await page.waitForFunction(label => document.querySelector('#title').textContent === label, cat.label);
-          for (const hall of id.startsWith('bb') ? [3, 10] : [3, 18]) {
+          // Walls have no page of their own: they lead the Defenses pages (checked there), so their link opens those.
+          const host = {walls: 'defenses', bbwalls: 'bbdefenses'}[id];
+          await page.waitForFunction(({label, host}) => document.querySelector('#title').textContent === label && (!host || location.hash === `#/c/${host}`), {label: host ? cats[host].label : cat.label, host});
+          for (const hall of host ? [] : id.startsWith('bb') ? [3, 10] : [3, 18]) {
             await page.evaluate(({id, hall}) => {
               if (id.startsWith('bb')) {
                 const select = document.querySelector('#reviewHall'); select.value = hall; select.dispatchEvent(new Event('change'));
