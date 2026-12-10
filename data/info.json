@@ -1002,12 +1002,12 @@
     }
    },
    "Blizzard Axe": {
-    "overview": "Summons icy blizzards around the King that damage and slow nearby enemies, strongest at their centers, and boost his hitpoints. It has three uses with a short cooldown between them.",
-    "strategy": "Trigger it when the King is in the middle of a busy area, since the damage and slow are strongest at the center. Spread the three uses across the attack instead of spending them all in one spot.",
+    "overview": "Summons an icy blizzard around the King that damages and slows nearby enemies, pulls enemy troops toward its center (buildings stay put), and boosts his hitpoints. The damage and slow are strongest at the center. It has three uses with a 2-second cooldown between them, and the first use also sets off the King's other equipment if that one has an active ability.",
+    "strategy": "Trigger it when the King is in the middle of a busy area, since the pull gathers troops into the center where the damage and slow are strongest. The first use fires your other active equipment too, so save it for a moment when you want both abilities at once. Spread the remaining uses across the attack instead of spending them all in one spot.",
     "source": {
      "url": "https://clashofclans.fandom.com/wiki/Blizzard_Axe",
-     "revision": 627058,
-     "rawWikitextSHA256": "f3d8f00a0168edec68abcabb7db6b06849a5fee766cc3df4d09a562ce56eeab1"
+     "revision": 627098,
+     "rawWikitextSHA256": "2cf9e9e3be094c090fa1642642ec3865b8704ef24020bcb149a81355c1bdc02f"
     }
    },
    "Archer Puppet": {
